@@ -76,7 +76,7 @@ Let's imagine a situation: we are developing a library for where in the function
 syntax special [before {
     function ~block(): void {
         syntax very special end { ... }
-}] [body: void()] end {
+    }] [body: void()] end {
         insert(body) -- insert body tokens
     } -- close the function above
 
