@@ -11,3 +11,6 @@ This keyword means that **the value is known at compile time, but does not mean 
 variable = variable + 1 -- Value will be 1
 ```
 
+To work with it, there is the each construct, as well as 'static if':
+
+
