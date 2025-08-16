@@ -32,3 +32,12 @@ function foo(name: character*): void {
 ```
 
 The language also supports functions within functions, in which case the translator will create the function separately, naming it in the format [parent(s)]_[name], and the parent(s) variables will be added to the first arguments as pointers.
+
+### Typedatas
+There is a syntax for declaring structures:
+```ts
+typedata bar(name: character*, union(...))
+```
+
+When adding typedata, the translator creates an alias for them: typedef struct [name] {...} [name]; (Will probably be removed, and just struct)
+
