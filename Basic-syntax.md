@@ -48,7 +48,7 @@ Types in the language are nothing more than compilation constraints, they wrap a
 ```luau
 type string: char[] {
     function length() {
-        return sizeof(self) ? sizeof(char) -- self its char[]
+        return sizeof(self) / sizeof(char) -- self its char[]
     }
 }
 
