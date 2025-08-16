@@ -7,3 +7,6 @@ variable: static integer = 0
 ```
 
 This keyword means that the **value is known at compile time, but does not mean that it is a constant.**
+```lua
+variable = variable + 1 -- Value will be 1
+```
