@@ -48,3 +48,16 @@ putchar('l')
 putchar('l')
 ...
 ```
+
+## Macroses
+The language allows you to create complex macros. You can insert the necessary pairs of words, arguments (with type expansion), as well as special settings into macros, while being convenient, concise and simple.
+
+```lua
+syntax add [left: integer] [right: integer] end {
+    left + right
+}
+
+print(add 2 2)
+```
+
+Macros, like variables, functions and typedata, can only be declared inside a function, which allows you to do interesting things with the help of a special 'before' setting.
