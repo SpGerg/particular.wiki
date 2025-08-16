@@ -43,3 +43,33 @@ typedata bar(name: character*, union(...))
 
 When adding typedata, the translator creates an alias for them: typedef struct [name] {...} [name]; (Will probably be removed, and just struct)
 
+### Types
+Types in the language are nothing more than compilation constraints, they wrap around data or the same types:
+```luau
+type string: char[] {
+    function length() {
+        return sizeof(self) ? sizeof(char) -- self its char[]
+    }
+}
+
+syntax s[content: character[]] end {
+    content :: string -- cast
+}
+
+value: string = s"Hello, world!"
+```
+
+if our data is a type, we can write 'main' in front of it to indicate that the parent's data is needed to create this type, but we can be cast to the parent:
+```luau
+type safe_string: main string { ... }
+
+value: safe_string = safe"Hello, world!"
+just: string = value
+```
+
+If we want to create a type that can be cast to its parent and back, we can write 'optional' before the type, this is somewhat similar to aliases in C.
+```luau
+optional type percent: float { ... }
+value: percent = 2
+float_value: float = value
+```
