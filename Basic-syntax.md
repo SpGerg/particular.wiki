@@ -14,6 +14,7 @@ In the second variant, the variable type is taken from the value.
 **A variable declaration requires a value**, this is created to avoid undefined behavior as in C.
 
 In the Particular programming language, it adds all the basic types from the C language, but some with different names:
+* pointer - void*,
 * character - char,
 * long - long,
 * double - double,
