@@ -54,10 +54,35 @@ The language allows you to create complex macros. You can insert the necessary p
 
 ```lua
 syntax add [left: integer] [right: integer] end {
-    left + right
+     left + right
 }
 
 print(add 2 2)
 ```
 
-Macros, like variables, functions and typedata, can only be declared inside a function, which allows you to do interesting things with the help of a special 'before' setting.
+For the sake of macros hygiene, it is possible to create anonymous variables, functions, etc. using the '~' sign.
+```lua
+syntax some_macros end {
+    ~variable = 2 -- The variable name will not collide with others (if there is an anonymous variable with the same name in other syntax, there will be no problems).
+    print(~variable)
+}
+```
+
+Macroses, like variables, functions and typedata, can be declared inside a function, which allows you to do interesting things with the help of a special 'before' setting.
+
+Let's imagine a situation: we are developing a library for where in the function block, there should be some macros only for it. In this case, it is very necessary.
+
+```lua
+syntax special [before {
+    function ~block(): void {
+        syntax very special end { ... }
+}] [body: void()] end {
+        insert(body) -- insert body tokens
+    } -- close the function above
+
+    ~block()
+}
+```
+
+In this example, we create unique syntaxes inside an anonymous function, so they will remain within its scope.
+Note: when the parser parses the syntax usage and encounters 'before' on the way, when parsing the expression, it saves their positions, and when it is sure that the syntax is correct, it inserts the 'before' tokens and then parses the expression.
