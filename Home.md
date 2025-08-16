@@ -1,1 +1,4 @@
-Welcome to the particular wiki!
+Welcome to the Particular wiki!
+
+Particular is a high-level programming language with strong metaprogramming abilities.
+The source code is translating into the C language of the C99 standard.
