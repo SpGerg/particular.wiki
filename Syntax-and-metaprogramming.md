@@ -97,5 +97,6 @@ syntax special [before {
 ```
 
 In this example, we create unique syntaxes inside an anonymous function, so they will remain within its scope.
+After 'before' comes the value, and after that there must be 'end' or 'after' with a block.
 
 Note: when the parser parses the syntax usage and encounters 'before' on the way, when parsing the expression, it saves their positions, and when it is sure that the syntax is correct, it inserts the 'before' tokens and then parses the expression.
