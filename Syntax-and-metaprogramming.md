@@ -55,10 +55,10 @@ The parser adds a set of built in functions and typedata:
 * ptcl_expression_t - is a representation of expression ast
 * ptcl_token_t - is a representation of token
 * ptcl_get_statements(static character*): static ptcl_statement_t* - returns statements of the function with the given name.
-* insert(ptcl_statement_t*) - inserts a set of statements
-* insert(ptcl_expression_t*) - inserts a set of expressions
-* insert(concrete(...)) - inserts a body of function
-* insert(ptcl_token_t*) - inserts a set of tokens
+* insert(static ptcl_statement_t*) - inserts a set of statements
+* insert(static ptcl_expression_t*) - inserts a set of expressions
+* insert(static concrete(...)) - inserts a body of function
+* insert(static ptcl_token_t*) - inserts a set of tokens
 
 ## Macroses
 The language allows you to create complex macros. You can insert the necessary pairs of words, arguments (with type expansion), as well as special settings into macros, while being convenient, concise and simple.
