@@ -78,7 +78,7 @@ The language allows you to create complex macros. You can insert the necessary p
 ```lua
 syntax add [left: integer] [right: integer] end {
      left + right
-}
+} end
 
 print(add 2 2)
 ```
@@ -88,7 +88,7 @@ For the sake of macros hygiene, it is possible to create anonymous variables, fu
 syntax some_macros end {
     ~variable = 2 -- The variable name will not collide with others (if there is an anonymous variable with the same name in other syntax, there will be no problems).
     print(~variable)
-}
+} end
 ```
 
 Macroses, like variables, functions and typedata, can be declared inside a function, which allows you to do interesting things with the help of a special 'before' setting.
@@ -104,7 +104,7 @@ syntax special [before {
     } -- close the function above
 
     ~block()
-}
+} end
 ```
 
 In this example, we create unique syntaxes inside an anonymous function, so they will remain within its scope.
