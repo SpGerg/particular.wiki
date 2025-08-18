@@ -73,3 +73,15 @@ optional type percent: float { ... }
 value: percent = 2
 float_value: float = value
 ```
+
+### Syntax Features
+Type specifying is also a string for declaring new entities, in which case the declaration of entities before is moved above statement.
+```luau
+foo: typedata bar(...) function do(): void { ... } bar = ...
+```
+will be
+```luau
+typedata bar(...)
+function do(): void { ... }
+foo: bar = ...
+```
