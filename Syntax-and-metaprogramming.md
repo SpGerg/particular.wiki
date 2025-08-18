@@ -55,6 +55,7 @@ The parser adds a set of built in functions and typedata:
 * ptcl_expression_t - is a representation of expression ast
 * ptcl_token_t - is a representation of token
 * ptcl_get_statements(static character*): static ptcl_statement_t* - returns statements of the function with the given name.
+* ptcl_get_statements(static concrete(...)): static ptcl_statement_t* - returns statements of the function
 * literally(...): static ptcl_token_t[] - receives tokens as input and returns an array of the created token structures
 * insert(static ptcl_statement_t*) - inserts a set of statements
 * insert(static ptcl_expression_t*) - inserts a set of expressions
