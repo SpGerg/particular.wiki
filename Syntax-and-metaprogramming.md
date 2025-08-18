@@ -111,3 +111,16 @@ In this example, we create unique syntaxes inside an anonymous function, so they
 After 'before' comes the value, and after that there must be 'end' or 'after' with a block.
 
 Note: when the parser parses the syntax usage and encounters 'before' on the way, when parsing the expression, it saves their positions, and when it is sure that the syntax is correct, it inserts the 'before' tokens and then parses the expression.
+
+### Word type
+In macros, you can specify the type 'word', then to pass the value you will simply need to write the word:
+```luau
+syntax let [name: word] end {
+    !name:
+} end
+```
+With the help of the '!' sign, we understand that we want to substitute a word; if we need to substitute two words into one, we can use the construction:
+```luau
+<__internal_name !name> 
+```
+
