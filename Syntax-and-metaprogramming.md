@@ -118,6 +118,8 @@ In macros, you can specify the type 'word', then to pass the value you will simp
 syntax let [name: word] end {
     !name:
 } end
+
+let x = 2
 ```
 With the help of the '!' sign, we understand that we want to substitute a word; if we need to substitute two words into one, we can use the construction:
 ```luau
