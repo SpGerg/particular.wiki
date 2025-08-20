@@ -33,8 +33,6 @@ function foo(name: character*): void {
 }
 ```
 
-The language also supports functions within functions, in which case the translator will create the function separately, naming it in the format [parent(s)]_[name], and the parent(s) variables will be added to the first arguments as pointers.
-
 ### Typedatas
 There is a syntax for declaring structures:
 ```ts
@@ -73,6 +71,32 @@ optional type percent: float { ... }
 value: percent = 2
 float_value: float = value
 ```
+
+### 'global' modificator
+The programming language supports nested functions, typedata and types. In the code translated into C, their name will be changed and there will be an imitation of nesting:
+```luau
+function main(): integer {
+    variable := 0
+
+    function inner(): void {
+        variable += 1
+    }
+
+    inner()
+}
+```
+translated
+```cpp
+void __main_inner(int *variable) {
+    *variable = *variable + 1;
+}
+
+int main() {
+    int variable = 0;
+    __main_inner(&variable);
+}
+```
+
 
 ### Syntax Features
 Type specifying is also a string for declaring new entities, in which case the declaration of entities before is moved above statement.
