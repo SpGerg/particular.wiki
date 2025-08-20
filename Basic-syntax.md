@@ -97,6 +97,7 @@ int main() {
 }
 ```
 
+Other nested entities operate in approximately the same way.
 
 ### Syntax Features
 Type specifying is also a string for declaring new entities, in which case the declaration of entities before is moved above statement.
