@@ -99,6 +99,28 @@ int main() {
 
 Other nested entities operate in approximately the same way.
 
+In case of using the 'global' modifier, entities will be inserted into the global scope from the parser side, and from the declaration side they will be moved to the beginning of the file, before the user code.
+
+```luau
+function foo(): void {
+    global typedata bar(...)
+}
+
+function other(): void {
+    instance := bar(...)
+}
+```
+translated:
+```cpp
+typedef struct bar { ... } bar;
+
+void foo() {}
+
+void other() {
+    bar instance = { ... }
+}
+```
+
 ### Syntax Features
 Type specifying is also a string for declaring new entities, in which case the declaration of entities before is moved above statement.
 ```luau
