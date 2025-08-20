@@ -127,3 +127,29 @@ With the help of the '!' sign, we understand that we want to substitute a word; 
 <__internal_name !name> 
 ```
 
+### Practical example of syntaxes
+```luau
+syntax list([T: word]] end {
+    static if not defined(!T) {
+        {
+            global typedata <__list_!T>(...)
+            global type <list_!T>: list { function at(index: integer): !T { ... }  }
+        }
+    }
+
+    <list_!T>
+}
+
+list: list(integer) = ...
+
+-----
+
+list: global typedata __list_integer(...) global type list_integer: list { ... } list_integer = ...
+
+-----
+
+global typedata __list_integer(...) 
+global type list_integer: list { ... }
+
+list: list_integer = ...
+```
