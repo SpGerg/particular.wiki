@@ -121,6 +121,16 @@ void other() {
 }
 ```
 
+### None and null
+Null in the language is equivalent to the 'NULL' macro from stdlib.h. And 'none' represents the default value. In the case of typedata, these are the default member values:
+```luau
+foo: integer = none -- 0
+bar: pointer = none - null -> NULL
+
+typedata example(name: character*, value: integer)
+structure: example = none -- { name = null, value = 0 }
+```
+
 ### Syntax Features
 Type specifying is also a string for declaring new entities, in which case the declaration of entities before is moved above statement.
 ```luau
