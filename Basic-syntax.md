@@ -129,6 +129,7 @@ bar: pointer = none - null -> NULL
 
 typedata example(name: character*, value: integer)
 structure: example = none -- { name = null, value = 0 }
+print(structure == none) -- true
 ```
 
 ### Syntax Features
