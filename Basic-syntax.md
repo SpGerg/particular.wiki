@@ -66,7 +66,7 @@ just: string = value
 ```
 
 When creating a type, we can specify multiple types that can be cast to each other from left to right:
-```
+```luau
 type array_string: main safe_string, main char[] { ... }
 
 value: array_string = "Hello, world!"
