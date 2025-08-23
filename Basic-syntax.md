@@ -57,11 +57,19 @@ syntax s[content: character[]] end {
 value: string = s"Hello, world!"
 ```
 
-if our data is a type, we can write 'main' in front of it to indicate that the parent's data is needed to create this type, but we can be cast to the parent:
+We can write "main" before it to indicate that the parent's data (or the data itself) is needed to create this type, but we can be cast to the parent:
 ```luau
 type safe_string: main string { ... }
 
 value: safe_string = safe"Hello, world!"
+just: string = value
+```
+
+When creating a type, we can specify multiple types that can be cast to each other from left to right:
+```
+type array_string: main safe_string, main char[] { ... }
+
+value: array_string = "Hello, world!"
 just: string = value
 ```
 
