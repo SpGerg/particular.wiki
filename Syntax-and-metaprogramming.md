@@ -103,7 +103,7 @@ let x = 2
 ```
 With the help of the '!' sign, we understand that we want to substitute a word; if we need to substitute two words into one, we can use the construction:
 ```luau
-<__internal_name !name> 
+!<__internal_name !name> 
 ```
 
 ### Practical example of syntaxes
@@ -111,12 +111,12 @@ With the help of the '!' sign, we understand that we want to substitute a word; 
 syntax list([T: type]] end {
     static if not defined(<list_!T>) {
         {
-            global typedata <__list_!T>(...)
-            global type <list_!T>: list { function at(index: integer): !T { ... }  }
+            global typedata !<__list_!T>(...)
+            global type !<list_!T>: list { function at(index: integer): !T { ... }  }
         }
     }
 
-    <list_!T>
+    !<list_!T>
 }
 
 list: list(integer) = ...
