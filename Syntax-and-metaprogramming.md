@@ -109,7 +109,7 @@ With the help of the '!' sign, we understand that we want to substitute a word; 
 ### Practical example of syntaxes
 ```luau
 syntax list([T: type]] end {
-    static if not defined(<list_!T>) {
+    static if not defined(!<list_!T>) {
         {
             global typedata !<__list_!T>(...)
             global type !<list_!T>: list { function at(index: integer): !T { ... }  }
