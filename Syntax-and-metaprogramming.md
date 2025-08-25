@@ -92,27 +92,6 @@ syntax some_macros end {
 }
 ```
 
-Macroses, like variables, functions and typedata, can be declared inside a function, which allows you to do interesting things with the help of a special 'before' setting.
-
-Let's imagine a situation: we are developing a library for where in the function block, there should be some macros only for it. In this case, it is very necessary.
-
-```lua
-syntax special [before {
-    function ~block(): void {
-        syntax very special end { ... }
-    }] [body: void()] end {
-        insert(body) -- insert body tokens
-    } -- close the function above
-
-    ~block()
-}
-```
-
-In this example, we create unique syntaxes inside an anonymous function, so they will remain within its scope.
-After 'before' comes the value, and after that there must be 'end' or 'after' with a block.
-
-Note: when the parser parses the syntax usage and encounters 'before' on the way, when parsing the expression, it saves their positions, and when it is sure that the syntax is correct, it inserts the 'before' tokens and then parses the expression.
-
 ### Word type
 In macros, you can specify the type 'word', then to pass the value you will simply need to write the word:
 ```luau
