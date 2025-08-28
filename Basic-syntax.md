@@ -44,9 +44,9 @@ When adding typedata, the translator creates an alias for them: typedef struct [
 ### Types
 Types in the language are nothing more than compilation constraints, they wrap around data or the same types:
 ```luau
-type string: char[] {
+type string: character[] {
     function length() {
-        return sizeof(self) / sizeof(char) -- self its char[]
+        return sizeof(self) / sizeof(character) -- self its char[]
     }
 }
 
@@ -67,7 +67,7 @@ just: string = value
 
 When creating a type, we can specify multiple types that can be cast to each other from left to right:
 ```luau
-type array_string: main safe_string, main char[] { ... }
+type array_string: main safe_string, main character[] { ... }
 
 value: array_string = "Hello, world!"
 just: string = value
