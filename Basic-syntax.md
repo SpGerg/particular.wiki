@@ -141,9 +141,9 @@ print(structure == none) -- true
 ```
 
 ### Syntax Features
-Type specifying is also a string for declaring new entities, in which case the declaration of entities before is moved above statement.
+Types and expressions are supported by the nested body that will be inserted above:
 ```luau
-foo: { typedata bar(...) function do(): void { ... } } bar = ...
+foo: @{ typedata bar(...) function do(): void { ... } } bar = ...
 ```
 will be
 ```luau
