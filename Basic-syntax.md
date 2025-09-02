@@ -57,9 +57,9 @@ syntax s[content: character[]] end {
 value: string = s"Hello, world!"
 ```
 
-We can write "main" before it to indicate that the parent's data (or the data itself) is needed to create this type, but we can be cast to the parent:
+We can write "up" before it to indicate that the parent's data (or the data itself) is needed to create this type, but we can be cast to the parent:
 ```luau
-type safe_string: main string { ... }
+type safe_string: up string { ... }
 
 value: safe_string = safe"Hello, world!"
 just: string = value
@@ -67,7 +67,7 @@ just: string = value
 
 When creating a type, we can specify multiple types that can be cast to each other from left to right:
 ```luau
-type array_string: main safe_string, main character[] { ... }
+type array_string: up safe_string, up character[] { ... }
 
 value: array_string = "Hello, world!"
 just: string = value
