@@ -108,7 +108,7 @@ With the help of the '!' sign, we understand that we want to substitute a word; 
 
 ### Practical example of syntaxes
 ```luau
-syntax list([T: type]] end {
+syntax list([T: static type]] end {
     @{
         static if not defined(!<__list_ !word(T)>) {
             ~type_name: static word = !<__list_ !word(T)>
