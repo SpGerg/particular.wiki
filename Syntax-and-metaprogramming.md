@@ -120,7 +120,7 @@ syntax list([T: static type]] end {
     !~type_name
 }
 
-list: list(integer) = ...
+list: list(>integer) = ...
 
 -----
 
