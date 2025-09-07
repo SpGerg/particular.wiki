@@ -111,8 +111,8 @@ With the help of the '!' sign, we understand that we want to substitute a word; 
 ```luau
 syntax list([T: static type]] end {
     @{
-        static if not defined(!<__list_ !word(T)>) {
-            ~type_name: static word = !<__list_ !word(T)>
+        ~type_name: static word = !<__list_ word(T)>
+        static if not defined(~type_name) {
             global typedata !~type_name(...)
             global type !~type_name: list { function at(index: integer): !T { ... }  }
         }
