@@ -140,6 +140,8 @@ structure: example = none -- { name = null, value = 0 }
 print(structure == none) -- true
 ```
 
+**_Note: 'none' cannot be used when checking structures. If this were possible, then it would be necessary to define mechanisms for comparing structures, for this reason there is no such function at the moment._**
+
 ### Syntax Features
 Types and expressions are supported by the nested body that will be inserted above:
 ```luau
