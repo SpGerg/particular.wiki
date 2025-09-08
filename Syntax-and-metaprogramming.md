@@ -15,14 +15,14 @@ To work with it, there is the each construct, as well as 'static if'.
 
 The each construct allows you to make a foreach loop over a static array, in which case the body of each will be inserted into an equal number of elements in the array, where the value will be replaced by an element of the appropriate index.
 ```lua
-characters: static character* = "Hello, world"
+characters: static character[] = "Hello, world"
 each char, characters {
     putchar(char)
 }
 ```
 After inserting
 ```lua
-characters: static character* = "Hello, world"
+characters: static character[] = "Hello, world"
 putchar('H')
 putchar('e')
 putchar('l')
@@ -31,7 +31,7 @@ putchar('l')
 
 In the case of 'static if', it asks for a static value of the integer type in the expression; if the value is true, it will insert the body; if it is not equal to one, it will insert the body (if with it) of the 'else' block.
 ```lua
-characters: static character* = "Hello, world"
+characters: static character[] = "Hello, world"
 each char, characters {
     static if char != 'l' {
         continue
@@ -42,7 +42,7 @@ each char, characters {
 ```
 After inserting
 ```lua
-characters: static character* = "Hello, world"
+characters: static character[] = "Hello, world"
 putchar('l')
 putchar('l')
 putchar('l')
