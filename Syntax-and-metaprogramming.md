@@ -125,6 +125,8 @@ syntax list([T: static type]) end {
     !~type_name
 }
 
+-- The order of syntax definition is important in this case because the parser looks for similar syntaxes from the end.
+
 list: list(>integer) = ...
 
 -----
