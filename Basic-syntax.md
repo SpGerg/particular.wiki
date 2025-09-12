@@ -137,7 +137,7 @@ bar: pointer = none - null -> NULL
 
 typedata example(name: character*, value: integer)
 structure: example = none -- { name = null, value = 0 }
-print(structure == none) -- true
+print(structure.name == none and structure.value == none) -- true
 ```
 
 **_Note: 'none' cannot be used when checking structures. If this were possible, then it would be necessary to define mechanisms for comparing structures, for this reason there is no such function at the moment._**
