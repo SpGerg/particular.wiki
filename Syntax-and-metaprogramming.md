@@ -107,6 +107,28 @@ With the help of the '!' sign, we understand that we want to substitute a word; 
 !<__internal_name !name> 
 ```
 
+### Undefine
+Particular allows undefine instance at the parsing stage. In case of translation it will remain:
+```ts
+function foo(): void { ... }
+undefine foo
+
+foo() -- Unknown function
+```
+### Unsyntax
+The 'syntax' construct allows us to insert a block of code where there will be no checks for the use of macros. In this case, parsing the code inside will be much faster and safer.
+
+```lua
+syntax bar end {
+    ...
+}
+
+unsyntax {
+    variable := 2
+    bar -- Unknown statement
+}
+```
+
 ### Practical example of syntaxes
 ```luau
 syntax list([T: any]) end { -- If not type
