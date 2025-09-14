@@ -129,6 +129,24 @@ unsyntax {
 }
 ```
 
+### Syntax 'this'
+With this macro we can insert some tokens after the caller. The caller can be either a function or import. Example of usage:
+```lua
+-- some_api.ptcl
+typedata __private_typedata(...)
+
+syntax [this] end {
+    undefine __private_typedata
+}
+
+-- user.ptcl
+import some_api
+-- Generated:
+-- undefine __private_typedata
+
+instance := __private_typedata(...) -- Unknown typedata
+```
+
 ### Practical example of syntaxes
 ```luau
 syntax list([T: any]) end { -- If not type
