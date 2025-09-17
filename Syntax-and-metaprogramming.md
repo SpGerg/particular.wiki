@@ -82,7 +82,7 @@ syntax add [left: integer] [right: integer] end {
      left + right
 }
 
-print(add 2 2)
+print(#add 2 2)
 ```
 
 For the sake of macros hygiene, it is possible to create anonymous variables, functions, etc. using the '~' sign.
@@ -100,7 +100,7 @@ syntax let [name: word] end {
     !name:
 }
 
-let x = 2
+#let x = 2
 ```
 With the help of the '!' sign, we understand that we want to substitute a word; if we need to substitute two words into one, we can use the construction:
 ```luau
@@ -125,7 +125,7 @@ syntax bar end {
 
 unsyntax {
     variable := 2
-    bar -- Unknown statement
+    #bar -- Unknown statement
 }
 ```
 
@@ -167,7 +167,7 @@ syntax list([T: static type]) end {
 
 -- The order of syntax definition is important in this case because the parser looks for similar syntaxes from the end.
 
-list: list(>integer) = ...
+list: #list(>integer) = ...
 
 -----
 
