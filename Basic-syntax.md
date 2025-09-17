@@ -54,7 +54,7 @@ syntax s[content: character[]] end {
     content :: string -- cast
 }
 
-value: string = s"Hello, world!"
+value: string = #s"Hello, world!"
 ```
 
 We can write "up" before it to indicate that the parent's data (or the data itself) is needed to create this type, but we can be cast to the parent:
