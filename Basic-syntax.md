@@ -142,6 +142,18 @@ print(structure.name == none and structure.value == none) -- true
 
 **_Note: 'none' cannot be used when checking structures. If this were possible, then it would be necessary to define mechanisms for comparing structures, for this reason there is no such function at the moment._**
 
+### Attributes
+Using attributes, we can specify what to do or give instructions to the compiler.
+```luau
+@[example]
+function bar(): void {}
+
+@[special]
+variable := 2
+```
+
+Special attributes:
+**The compiler does not currently have any special attributes.**
 ### Syntax Features
 Types and expressions are supported by the nested body that will be inserted above:
 ```luau
