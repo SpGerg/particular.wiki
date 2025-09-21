@@ -153,7 +153,18 @@ variable := 2
 ```
 
 Special attributes:
-**The compiler does not currently have any special attributes.**
+* **typedef** - tells the translator to generate a typedef and use the new type name instead of the wrapped type.
+    ```luau
+        optional type foo: void()
+        @[typedef]
+        optional type bar: void()
+    ```
+
+    in C:
+    ```c
+        // 'foo' will be inserted into the used code as is
+        typedef void (*bar)(void)
+    ```
 ### Syntax Features
 Types and expressions are supported by the nested body that will be inserted above:
 ```luau
