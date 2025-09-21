@@ -62,6 +62,7 @@ The parser adds a set of built in functions and typedata:
 * insert(static ptcl_expression_t*) - inserts a set of expressions
 * insert(static concrete(...)) - inserts a body of function
 * insert(static ptcl_token_t*) - inserts a set of tokens
+* word(static type) - converts the type to word. character* => 'pointer_character'
 
 ### 'literally' modificator
 This modifier is applied to arguments of types 'ptcl_statement_t', 'ptcl_expression_t', 'ptcl_token_t', which specifies that when passing a value, it will accept the value as is. That is:
