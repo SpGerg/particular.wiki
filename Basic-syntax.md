@@ -165,6 +165,16 @@ Special attributes:
         // 'foo' will be inserted into the used code as is
         typedef void (*bar)(void)
     ```
+
+### Auto
+Due to strong typing, quickly casting the same pointers to pointers of different types requires casting, and due to their syntax, the code can become longer. The 'auto' keyword provides a solution. It allows you to specify a cast to the expected type, or to indicate that the inferred type requires these modifiers.
+```luau
+instance: foo* = malloc(sizeof(foo)) -- Error: Cannot directly cast pointer to foo*
+instance: foo* = malloc(sizeof(foo)) :: foo* -- Ok
+instance: foo* = auto malloc(sizeof(foo)) -- Ok too
+readonly_block: const auto const = malloc(sizeof(foo)) -- const pointer const
+```
+
 ### Syntax Features
 Types and expressions are supported by the nested body that will be inserted above:
 ```luau
