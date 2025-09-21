@@ -36,7 +36,7 @@ function foo(name: character*): void {
 ### Typedatas
 There is a syntax for declaring structures:
 ```ts
-typedata bar(name: character*, union(...))
+typedata bar(name: character*, anonymous_unions_not_allowed: union(...))
 ```
 
 When adding typedata, the translator creates an alias for them: typedef struct [name] {...} [name]; (Will probably be removed, and just struct)
