@@ -56,12 +56,13 @@ The parser adds a set of built in functions and typedata:
 * ptcl_token_t - is a representation of token
 * ptcl_get_statements(static character*): static ptcl_statement_t* - returns statements of the function with the given name.
 * ptcl_get_statements(static concrete(...)): static ptcl_statement_t* - returns statements of the function.
+* ptcl_defined(static character[]): integer - returns if defined any instance with this name in scope
 * literally(...): static ptcl_token_t[] - receives tokens as input and returns an array of the created token structures.
     **If you need to write the right bracket symbol, then '/)'_**
-* insert(static ptcl_statement_t*) - inserts a set of statements
-* insert(static ptcl_expression_t*) - inserts a set of expressions
-* insert(static concrete(...)) - inserts a body of function
-* insert(static ptcl_token_t*) - inserts a set of tokens
+* ptcl_insert(static ptcl_statement_t*) - inserts a set of statements
+* ptcl_insert(static ptcl_expression_t*) - inserts a set of expressions
+* ptcl_insert(static concrete(...)) - inserts a body of function
+* ptcl_insert(static ptcl_token_t*) - inserts a set of tokens
 * word(static type) - converts the type to word. character* => 'pointer_character'
 
 ## Macroses
