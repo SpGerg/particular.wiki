@@ -64,17 +64,6 @@ The parser adds a set of built in functions and typedata:
 * insert(static ptcl_token_t*) - inserts a set of tokens
 * word(static type) - converts the type to word. character* => 'pointer_character'
 
-### 'literally' modificator
-This modifier is applied to arguments of types 'ptcl_statement_t', 'ptcl_expression_t', 'ptcl_token_t', which specifies that when passing a value, it will accept the value as is. That is:
-
-function foo(tokens: literally token*): void {
-...
-}
-
-foo(some tokens 123)
-
-With types 'ptcl_statement_t' and 'ptcl_expression_t' it works similarly.
-
 ## Macroses
 The language allows you to create complex macros. You can insert the necessary pairs of words, arguments (with type expansion), as well as special settings into macros, while being convenient, concise and simple.
 
