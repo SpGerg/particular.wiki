@@ -60,7 +60,6 @@ The parser adds a set of built in functions and typedata:
 * literally(...): static ptcl_token_t[] - receives tokens as input and returns an array of the created token structures.
     **If you need to write the right bracket symbol, then '/)'_**
 * ptcl_insert(static ptcl_statement_t[]) - inserts a set of statements
-* ptcl_insert(static ptcl_expression_[]) - inserts a set of expressions
 * ptcl_insert(static concrete(...)) - inserts a body of function
 * ptcl_insert(static ptcl_token_t*) - inserts a set of tokens
 * word(static type) - converts the type to word. character* => 'pointer_character'
