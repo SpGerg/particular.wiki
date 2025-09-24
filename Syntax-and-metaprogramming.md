@@ -127,15 +127,15 @@ With this macro we can insert some tokens after the caller. The caller can be ei
 global typedata __generated_by_macros(...)
 
 syntax [this] end {
-    undefine __private_typedata
+    undefine __generated_by_macros
 }
 
 -- user.ptcl
 import some_api
 -- Generated:
--- undefine __private_typedata
+-- undefine __generated_by_macros
 
-instance := __private_typedata(...) -- Unknown typedata
+instance := __generated_by_macros(...) -- Unknown typedata
 ```
 
 ### Practical example of syntaxes
