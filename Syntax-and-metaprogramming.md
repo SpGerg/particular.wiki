@@ -124,7 +124,7 @@ unsyntax {
 With this macro we can insert some tokens after the caller. The caller can be either a function or import. Example of usage:
 ```lua
 -- some_api.ptcl
-typedata __private_typedata(...)
+global typedata __generated_by_macros(...)
 
 syntax [this] end {
     undefine __private_typedata
