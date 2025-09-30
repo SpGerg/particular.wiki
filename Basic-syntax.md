@@ -107,6 +107,8 @@ int main() {
 
 Other nested entities operate in approximately the same way.
 
+_Note: **The language doesn't support closures! Only nesting**!_
+
 In case of using the 'global' modifier, entities will be inserted into the global scope from the parser side, and from the declaration side they will be moved to the beginning of the file, before the user code.
 
 ```luau
