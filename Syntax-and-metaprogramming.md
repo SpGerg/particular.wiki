@@ -64,6 +64,54 @@ The parser adds a set of built in functions and typedata:
 * ptcl_insert(static ptcl_token_t*) - inserts a set of tokens
 * word(static type) - converts the type to word. character* => 'pointer_character'
 
+### Deferred parsing of function bodies
+```luau
+body: void() static = { ... }
+```
+
+At first glance, it might seem that the body value is already set to the body when parsed and will be inserted upon use, but this is not the case. From the parser's perspective, this simply means storing the body tokens and then parsing the body when calling the ptcl_get_statements function.
+But the question arises: why is this necessary? This feature allows one to construct function bodies with a separate context:
+```luau
+syntax exceptional [body: void() static] end {
+	new_body: void() static = {
+		syntax deref([T: static type]) [value: pointer] end {
+			@{
+				if value == null {
+					return none
+				}
+			}
+
+			*(value :: !T*)
+		}
+
+		ptcl_insert(ptcl_get_statements(body))
+	}
+
+	ptcl_insert(ptcl_get_statements(new_body))
+}
+
+function main(): integer {
+	#exceptional {
+		bar: some_type* = ...
+		foo := #deref(>some_type)(bar)
+	}
+
+	return 0
+}
+
+...
+
+function main(): integer {
+	bar: some_type* = ...
+	if bar == null {
+		return 0 -- Because 'none'
+	}
+
+	foo := *(bar :: some_type*)
+	return 0
+}
+```
+
 ## Macroses
 The language allows you to create complex macros. You can insert the necessary pairs of words, arguments (with type expansion), as well as special settings into macros, while being convenient, concise and simple.
 
