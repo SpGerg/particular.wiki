@@ -73,7 +73,7 @@ At first glance, it might seem that the body value is already set to the body wh
 But the question arises: why is this necessary? This feature allows one to construct function bodies with a separate context:
 ```luau
 syntax exceptional [body: void() static] end {
-	new_body: void() static = {
+	~new_body: void() static = {
 		syntax deref([T: static type]) [value: pointer] end {
 			@{
 				if value == null {
@@ -87,7 +87,7 @@ syntax exceptional [body: void() static] end {
 		ptcl_insert(ptcl_get_statements(body))
 	}
 
-	ptcl_insert(ptcl_get_statements(new_body))
+	ptcl_insert(ptcl_get_statements(~new_body))
 }
 
 function main(): integer {
