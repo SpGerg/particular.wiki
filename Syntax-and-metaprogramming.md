@@ -6,7 +6,7 @@ To denote values that are known at compile time, there is the 'static' keyword:
 variable: static integer = 0
 ```
 
-This keyword means that **the value is known at compile time, but does not mean that it is a constant.** It can be changed if the value is also known at compile time. Also this type can be cast to a type without 'static', but not back.
+This keyword means that **the value is known at compile time, but does not mean that it is a constant.** It can be changed if the value is also known at compile time. Also this type can be cast to a type without 'static' (**except function bodies, because of closure realization avoiding**), but not back.
 ```lua
 variable = variable + 1 -- Value will be 1
 ```
