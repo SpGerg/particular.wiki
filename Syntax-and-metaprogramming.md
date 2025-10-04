@@ -51,9 +51,9 @@ putchar('l')
 
 ### Built-in functions and types
 The parser adds a set of built in functions and typedata:
-* ptcl_statement_t - is a representation of statement ast
-* ptcl_expression_t - is a representation of expression ast
-* ptcl_token_t - is a representation of token
+* ptcl_statement_t - is a representation of statement ast, **Can't be casted to unstatic**
+* ptcl_expression_t - is a representation of expression ast, **Can't be casted to unstatic**
+* ptcl_token_t - is a representation of token, **Can't be casted to unstatic**
 * ptcl_get_statements(static character[]): static ptcl_statement_t[] - returns statements of the function with the given name.
 * ptcl_get_statements(static concrete(...)): static ptcl_statement_t[] - returns statements of the function.
 * ptcl_defined(static character[]): integer - returns if defined any instance with this name in scope
@@ -64,6 +64,8 @@ The parser adds a set of built in functions and typedata:
 * ptcl_insert(static ptcl_token_t*) - inserts a set of tokens
 * word(static type) - converts the type to word. character* => 'pointer_character'
 
+
+If you need to store the value of some internal types at runtime, you will have to create typedatas yourself.
 ### Deferred parsing of function bodies
 ```luau
 body: void() static = { ... }
