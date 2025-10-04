@@ -49,7 +49,7 @@ putchar('l')
 ...
 ```
 
-### Built-in functions and typedata
+### Built-in functions and types
 The parser adds a set of built in functions and typedata:
 * ptcl_statement_t - is a representation of statement ast
 * ptcl_expression_t - is a representation of expression ast
