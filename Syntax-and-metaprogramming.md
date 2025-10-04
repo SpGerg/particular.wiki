@@ -180,7 +180,7 @@ syntax [this] end {
 }
 
 -- user.ptcl
-import some_api
+^import some_api
 -- Generated:
 -- undefine __generated_by_macros
 
