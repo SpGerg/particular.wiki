@@ -74,7 +74,7 @@ body: static (): void = { ... }
 At first glance, it might seem that the body value is already set to the body when parsed and will be inserted upon use, but this is not the case. From the parser's perspective, this simply means storing the body tokens and then parsing the body when calling the ptcl_get_statements function.
 But the question arises: why is this necessary? This feature allows one to construct function bodies with a separate context:
 ```luau
-syntax exceptional [body: static (): void] end {
+syntax exceptional [body: static (): void] {
 	~new_body: static (): void = {
 		syntax deref([T: static type]) [value: pointer] end {
 			@{
@@ -118,7 +118,7 @@ function main(): integer {
 The language allows you to create complex macros. You can insert the necessary pairs of words, arguments (with type expansion), as well as special settings into macros, while being convenient, concise and simple.
 
 ```lua
-syntax add [left: integer] [right: integer] end {
+syntax add [left: integer] [right: integer] {
      left + right
 }
 
@@ -127,7 +127,7 @@ print(#add 2 2)
 
 For the sake of macros hygiene, it is possible to create anonymous variables, functions, etc. using the '~' sign.
 ```lua
-syntax some_macros end {
+syntax some_macros {
     ~variable = 2 -- The variable name will not collide with others (if there is an anonymous variable with the same name in other syntax, there will be no problems).
     print(~variable)
 }
@@ -136,7 +136,7 @@ syntax some_macros end {
 ### Word type
 In macros, you can specify the type 'word', then to pass the value you will simply need to write the word:
 ```luau
-syntax let [name: word] end {
+syntax let [name: word] {
     !name:
 }
 
@@ -159,7 +159,7 @@ foo() -- Unknown function
 The 'syntax' construct allows us to insert a block of code where there will be no checks for the use of macros. In this case, parsing the code inside will be much faster and safer.
 
 ```lua
-syntax bar end {
+syntax bar {
     ...
 }
 
@@ -175,7 +175,7 @@ With this macro we can insert some tokens after the caller but with '^' symbol. 
 -- some_api.ptcl
 global typedata __generated_by_macros(...)
 
-syntax [this] end {
+syntax [this] {
     undefine __generated_by_macros
 }
 
@@ -189,11 +189,11 @@ instance := __generated_by_macros(...) -- Unknown typedata
 
 ### Practical example of syntaxes
 ```luau
-syntax list([T: any]) end { -- If not type
+syntax list([T: any]) { -- If not type
     error("Except type")
 }
 
-syntax list([T: static type]) end {
+syntax list([T: static type]) {
     @{
         ~type_name: static word = !<__list_ word(T)>
         static if not ptcl_defined(~type_name) {
