@@ -94,7 +94,8 @@ syntax my_end {
 }
 ```
 
-The above construct won't work: It treats the macro as an empty, and when attempting to read the next statement, it will simply encounter some '}' character and logically throw an error. **But! Constructions with properly closed parentheses will work correctly, and there will be no problems**.
+The above construct won't work: It treats the macro as an empty, and when attempting to read the next statement, it will simply encounter some '}' (
+If the nesting level is at the macro level) character and logically throw an error. **But! Constructions with properly closed parentheses will work correctly, and there will be no problems**.
 
 ### Deferred parsing of function bodies
 ```luau
