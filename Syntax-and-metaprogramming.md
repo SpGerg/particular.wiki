@@ -217,16 +217,6 @@ syntax list([T: static type]) {
     !~type_name
 }
 
--- The order of syntax definition is important in this case because the parser looks for similar syntaxes from the end.
--- Example:
--- variable: #list(>integer)
--- list([T: static type]) - Found
--- list([T: any]) - Ignored
-
--- variable: #list(123)
--- list([T: static type]) - Does not match
--- list([T: any]) - Found
-
 list: #list(>integer) = ...
 
 -----
@@ -239,4 +229,14 @@ global typedata __list_integer(...)
 global type list_integer: list { ... }
 
 list: list_integer = ...
+
+-- The order of syntax definition is important in this case because the parser looks for similar syntaxes from the end.
+-- Example:
+-- variable: #list(>integer)
+-- list([T: static type]) - Found
+-- list([T: any]) - Ignored
+
+-- variable: #list(123)
+-- list([T: static type]) - Does not match
+-- list([T: any]) - Found
 ```
