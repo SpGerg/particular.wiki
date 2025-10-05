@@ -86,7 +86,7 @@ syntax some_macros {
 }
 ```
 
-The syntax pattern declaration terminator is the '{' character. '}' characters are also not allowed in the pattern. The macro body is also surrounded by '{' and '}' characters, so you need to be careful with things like this:
+The syntax pattern declaration terminator is the '{' character. Сharacter '}' is not allowed in the pattern. The macro body is also surrounded by '{' and '}' characters, so you need to be careful with things like this:
 
 ```
 syntax my_end {
@@ -95,7 +95,7 @@ syntax my_end {
 ```
 
 
-The above construct won't work: It treats the macro as an empty statement, and when attempting to read the next statement, it will simply encounter some '}' character and logically throw an error.
+The above construct won't work: It treats the macro as an empty, and when attempting to read the next statement, it will simply encounter some '}' character and logically throw an error.
 
 ### Deferred parsing of function bodies
 ```luau
