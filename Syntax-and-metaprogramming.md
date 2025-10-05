@@ -198,6 +198,36 @@ syntax [this] {
 
 instance := __generated_by_macros(...) -- Unknown typedata
 ```
+### Isolated body
+syntax bar {
+    type foo: character* {
+        function complex(): void {
+            variable := "Hello, world!"
+            self = variable
+        }
+    }
+}
+
+There's a subtle error in the example above. When inserting a list type, its functions will create closures (since we're using it in a function, meaning the define will be inside it). But inside our function, there may be variables with the same names as in the outer scope, and there will be a double declaration error.
+
+```luau
+function main(): void {
+    variable := 2
+    #bar -- Error! Redeclaration 'variable'
+}
+```
+
+While this can be solved with anonymous variables, it's not a pretty solution. However, we can do this:
+```
+type foo: character* isolated {
+    function complex(): void { -- 'isolated' cannot be applied to functions of types
+        variable := "Hello, world!"
+        self = variable
+    }
+}
+```
+
+Now there won't be any problems. Closures will be ignored during translation, and during parsing, the type will be inserted into the current file's scope (not the global one).
 
 ### Practical example of syntaxes
 ```luau
