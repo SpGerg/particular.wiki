@@ -39,7 +39,7 @@ There is a syntax for declaring structures:
 typedata bar(name: character*, anonymous_unions_not_allowed: union(...))
 ```
 
-When adding typedata, the translator creates an alias for them: typedef struct [name] {...} [name]; (Will probably be removed, and just struct)
+When adding typedata, the translator creates an alias for them: typedef struct [name] {...} [name];
 
 ### Types
 Types in the language are nothing more than compilation constraints, they wrap around data or the same types:
