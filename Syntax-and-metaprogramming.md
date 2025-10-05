@@ -66,6 +66,37 @@ The parser adds a set of built in functions and types:
 
 
 If you need to store the value of some internal types at runtime, you will have to create typedatas yourself.
+
+## Macroses
+The language allows you to create complex macros. You can insert the necessary pairs of words, arguments (with type expansion), as well as special settings into macros, while being convenient, concise and simple.
+
+```lua
+syntax add [left: integer] [right: integer] {
+     left + right
+}
+
+print(#add 2 2)
+```
+
+For the sake of macros hygiene, it is possible to create anonymous variables, functions, etc. using the '~' sign.
+```lua
+syntax some_macros {
+    ~variable = 2 -- The variable name will not collide with others (if there is an anonymous variable with the same name in other syntax, there will be no problems).
+    print(~variable)
+}
+```
+
+The syntax pattern declaration terminator is the '{' character. '}' characters are also not allowed in the pattern. The macro body is also surrounded by '{' and '}' characters, so you need to be careful with things like this:
+
+```
+syntax my_end {
+    }
+}
+```
+
+
+The above construct won't work: It treats the macro as an empty statement, and when attempting to read the next statement, it will simply encounter some '}' character and logically throw an error.
+
 ### Deferred parsing of function bodies
 ```luau
 body: static (): void = { ... }
@@ -111,25 +142,6 @@ function main(): integer {
 
 	foo := *(bar :: some_type*)
 	return 0
-}
-```
-
-## Macroses
-The language allows you to create complex macros. You can insert the necessary pairs of words, arguments (with type expansion), as well as special settings into macros, while being convenient, concise and simple.
-
-```lua
-syntax add [left: integer] [right: integer] {
-     left + right
-}
-
-print(#add 2 2)
-```
-
-For the sake of macros hygiene, it is possible to create anonymous variables, functions, etc. using the '~' sign.
-```lua
-syntax some_macros {
-    ~variable = 2 -- The variable name will not collide with others (if there is an anonymous variable with the same name in other syntax, there will be no problems).
-    print(~variable)
 }
 ```
 
