@@ -218,6 +218,14 @@ syntax list([T: static type]) {
 }
 
 -- The order of syntax definition is important in this case because the parser looks for similar syntaxes from the end.
+-- Example:
+-- variable: #list(>integer) --:
+-- list([T: static type]) - Found
+-- list([T: any]) - Ignored
+
+-- variable: #list(123)
+-- list([T: static type]) - Does not match
+-- list([T: any]) - Found
 
 list: #list(>integer) = ...
 
