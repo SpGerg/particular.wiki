@@ -209,7 +209,7 @@ syntax list([T: static type]) {
     @{
         ~type_name: static word = !<__list_ word(T)>
         static if not ptcl_defined(~type_name) {
-            global typedata !~type_name(...)
+            global typedata !<!~type_name _object>(...)
             global type !~type_name: list { function at(index: integer): !T { ... }  }
         }
     }
