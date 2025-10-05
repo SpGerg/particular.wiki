@@ -50,7 +50,7 @@ type string: character[] {
     }
 }
 
-syntax s[content: character[]] end {
+syntax s[content: character[]] {
     content :: string -- cast
 }
 
