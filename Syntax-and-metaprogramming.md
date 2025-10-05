@@ -68,14 +68,14 @@ The parser adds a set of built in functions and types:
 If you need to store the value of some internal types at runtime, you will have to create typedatas yourself.
 ### Deferred parsing of function bodies
 ```luau
-body: void() static = { ... }
+body: static (): void = { ... }
 ```
 
 At first glance, it might seem that the body value is already set to the body when parsed and will be inserted upon use, but this is not the case. From the parser's perspective, this simply means storing the body tokens and then parsing the body when calling the ptcl_get_statements function.
 But the question arises: why is this necessary? This feature allows one to construct function bodies with a separate context:
 ```luau
-syntax exceptional [body: void() static] end {
-	~new_body: void() static = {
+syntax exceptional [body: static (): void] end {
+	~new_body: static (): void = {
 		syntax deref([T: static type]) [value: pointer] end {
 			@{
 				if value == null {
