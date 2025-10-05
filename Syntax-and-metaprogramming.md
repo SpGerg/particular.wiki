@@ -88,13 +88,13 @@ syntax some_macros {
 
 Sometimes we need to get a set of tokens, we can use the construction:
 **Important! A termination token is required after such a variable in the syntax pattern!**
-```
+```luau
 syntax call([body: ...]) {
     foo(ptcl_insert(body))
 }
-```
 
 call(1, 2, 3, 4, 5) -- foo(1, 2, 3, 4, 5)
+```
 
 The syntax pattern declaration terminator is the '{' character. Сharacter '}' is not allowed in the pattern. The macro body is also surrounded by '{' and '}' characters, so you need to be careful with things like this:
 
