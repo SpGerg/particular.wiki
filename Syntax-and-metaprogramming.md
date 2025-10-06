@@ -107,7 +107,7 @@ syntax call([body: ...]) {
 call(1, 2, 3, 4, 5) -- foo(1, 2, 3, 4, 5)
 ```
 
-Example:
+More complicated example:
 ```luau
 syntax object_name [name: static word] {
 	!<__object_ !name>
