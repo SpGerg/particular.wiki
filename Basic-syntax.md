@@ -44,9 +44,9 @@ When adding typedata, the translator creates an alias for them: typedef struct [
 ### Types
 Types in the language are nothing more than compilation constraints, they wrap around data or the same types:
 ```luau
-type string: character[] {
+type string: character* {
     function length() {
-        return sizeof(self) / sizeof(character) -- self its char[]
+        return strlen(self) -- self its character*
     }
 }
 
