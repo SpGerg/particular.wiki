@@ -86,16 +86,6 @@ syntax some_macros {
 }
 ```
 
-Sometimes we need to get a set of tokens, we can use the construction:
-**Important! A termination token is required after such a variable in the syntax pattern!**
-```luau
-syntax call([body: ...]) {
-    foo(ptcl_insert(body))
-}
-
-call(1, 2, 3, 4, 5) -- foo(1, 2, 3, 4, 5)
-```
-
 The syntax pattern declaration terminator is the '{' character. Сharacter '}' is not allowed in the pattern. The macro body is also surrounded by '{' and '}' characters, so you need to be careful with things like this:
 
 ```
@@ -106,6 +96,50 @@ syntax my_end {
 
 The above construct won't work: It treats the macro as an empty, and when attempting to read the next statement, it will simply encounter some '}' (
 If the nesting level is at the macro level) character and logically throw an error. **But! Constructions with properly closed brackets will work correctly, and there will be no problems**.
+
+Sometimes we need to get a set of tokens, we can use the construction:
+**Important! A termination token is required after such a variable in the syntax pattern!**
+```luau
+syntax call([body: ...]) {
+    foo(ptcl_insert(body))
+}
+
+call(1, 2, 3, 4, 5) -- foo(1, 2, 3, 4, 5)
+```
+
+Example:
+```luau
+syntax object_name [name: static word] {
+	!<__object_ !name>
+}
+
+syntax object [name: static word] [variables: ...] with [body: static (): void] {
+	~typedata_name: static word = #object_name(name)
+	typedata !~typedata_name(ptcl_insert(variables))
+	type !name: !~typedata_name {
+		ptcl_insert(ptcl_get_statements(body))
+	}
+}
+
+syntax new [name: static word]([arguments: ...]) {
+	#object_name(name)(ptcl_insert(arguments)) :: !name
+}
+
+function main(): integer {
+	#object dog
+		name: character*,
+		years: integer
+	with {
+		function speak(): void {
+			printf(self.name)
+		}
+	}
+
+	instance := #new dog("Tom", 12)
+	instance.speak()
+	return 0
+}
+```
 
 ### Deferred parsing of function bodies
 ```luau
