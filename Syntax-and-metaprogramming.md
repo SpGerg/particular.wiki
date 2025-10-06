@@ -121,22 +121,44 @@ syntax object [name: static word] [variables: ...] with [body: static (): void] 
 	}
 }
 
-syntax new [name: static word]([arguments: ...]) {
-	#object_name(name)(ptcl_insert(arguments)) :: !name
+syntax create [name: static word]([arguments: ...]) {
+	@{
+		~instance := #object_name(name)(!none) :: !name
+		~instance.constructor(ptcl_insert(arguments))
+	}
+
+	~instance
+}
+
+syntax delete [name: any] {
+	name.destructor()
 }
 
 function main(): integer {
 	#object dog
 		name: character*,
-		years: integer
+		years: integer,
+		created: integer
 	with {
+		function constructor(name: character*, years: integer): void {
+			self.name = name
+			self.years = years
+			self.created = 1
+		}
+
+		function destructor(): void {
+			self.created = 0
+		}
+
 		function speak(): void {
 			printf(self.name)
 		}
 	}
 
-	instance := #new dog("Tom", 12)
+	instance := #create dog("Tom", 12)
 	instance.speak()
+
+	#delete instance
 	return 0
 }
 ```
