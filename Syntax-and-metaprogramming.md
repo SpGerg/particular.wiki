@@ -359,5 +359,7 @@ type list_integer: static list_integer_object: up list_integer_object {
 
         return self.entities[index]
     }
+    
+    ...
 }
 ```
