@@ -75,9 +75,7 @@ function sum(left: integer, right: integer): static integer {
 
     return left + right
 }
-```
 
-```luau
 foo := sum(2, 2) -- 5
 ```
 ### Built-in functions and types
