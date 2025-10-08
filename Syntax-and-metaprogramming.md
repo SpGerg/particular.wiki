@@ -347,6 +347,7 @@ Perhaps the question arises: what happens to static compile types? In fact, comp
 type list_integer: list_integer_object { ... }
 
 -- Compilation types can have the same name as the original
+-- In the case of casting from static to unstatic, the original version (non-static) will be selected.
 type list_integer: static list_integer_object: up list_integer_object {
     function add(entity: integer): integer {
         error("You cannot add a new entity to a static list") -- Each function call is a new parse and check
