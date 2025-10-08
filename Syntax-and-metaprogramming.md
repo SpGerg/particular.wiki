@@ -104,7 +104,7 @@ syntax call([body: ...]) {
     foo(ptcl_insert(body))
 }
 
-call(1, 2, 3, 4, 5) -- foo(1, 2, 3, 4, 5)
+#call(1, 2, 3, 4, 5) -- foo(1, 2, 3, 4, 5)
 ```
 
 More complicated example:
