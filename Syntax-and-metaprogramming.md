@@ -387,7 +387,7 @@ type list_integer: static list_integer_object: up list_integer_object {
         error("You cannot add a new entity to a static list") -- Each function call is a new parse and check
     }
 
-    function at(index: static integer): static integer {
+    function at(index: integer): static integer {
         static if (index > self.length - 1) {
             error("Index out of bound range")
         }
