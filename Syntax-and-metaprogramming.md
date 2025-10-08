@@ -100,6 +100,15 @@ syntax my_end {
 The above construct won't work: It treats the macro as an empty, and when attempting to read the next statement, it will simply encounter some '}' (
 If the nesting level is at the macro level) character and logically throw an error. **But! Constructions with properly closed brackets will work correctly, and there will be no problems**.
 
+But if you need use curlies in syntax pattern, you can use:
+```
+syntax Some [{] cool! [}]{
+    ...
+}
+```
+
+In this case, the closing curlies must be grammatically correct.
+
 Sometimes we need to get a set of tokens, we can use the construction:
 **Important! A termination token is required after such a variable in the syntax pattern!**
 ```luau
