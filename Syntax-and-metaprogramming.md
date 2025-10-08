@@ -11,6 +11,7 @@ This keyword means that **the value is known at compile time, but does not mean 
 variable = variable + 1 -- Value will be 1
 ```
 
+In the case of static typedata, all of its members will also be static.
 To work with it, there is the each construct, as well as 'static if'.
 
 The each construct allows you to make a foreach loop over a static array, in which case the body of each will be inserted into an equal number of elements in the array, where the value will be replaced by an element of the appropriate index.
@@ -335,4 +336,26 @@ list: list_integer = ...
 -- variable: #list(123)
 -- list([T: static type]) - Does not match
 -- list([T: any]) - Found
+```
+
+### What with static compile-types?
+Perhaps the question arises: what happens to static compile types? In fact, compile types themselves can't be static, but we can implement them:
+```
+-- Let's take the previous example
+type list_integer: list_integer_object { ... }
+
+-- Compilation types can have the same name as the original
+type list_integer: static list_integer_object: up list_integer_object {
+    function add(entity: integer): integer {
+        error("You cannot add a new entity to a static list") -- Each function call is a new parse and check
+    }
+
+    function at(index: static integer): static integer {
+        static if (index > self.length - 1) {
+            error("Index out of bound range")
+        }
+
+        return self.entities[index]
+    }
+}
 ```
