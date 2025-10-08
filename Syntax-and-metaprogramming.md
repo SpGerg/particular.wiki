@@ -12,8 +12,13 @@ variable = variable + 1 -- Value will be 1
 ```
 
 In the case of static typedata, all of its members will also be static.
+
 If the function has a static return type, it works like constexpr in C++ - it parses the function and returns the result of its call.
+
 Function overloading is permitted in cases where the arguments are the same but the static modifiers are different. If a function is called with a static value, the function with the static arguments will be selected.
+
+Particular does not have arrays, but they exist in static form, they can also be converted to non-static pointers.
+
 To work with it, there is the each construct, as well as 'static if'.
 
 The each construct allows you to make a foreach loop over a static array, in which case the body of each will be inserted into an equal number of elements in the array, where the value will be replaced by an element of the appropriate index.
