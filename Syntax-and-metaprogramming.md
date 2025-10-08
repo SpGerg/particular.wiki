@@ -34,6 +34,30 @@ putchar('l')
 ```
 
 In the case of 'static if', it asks for a static value of the integer type in the expression; if the value is true, it will insert the body; if it is not equal to one, it will insert the body (if with it) of the 'else' block.
+
+### Static function
+```luau
+function sum(left: integer, right: integer): static integer {
+    return left + right
+}
+```
+
+When the compiler sees that the return type is static, it will perform a new parsing iteration with each function call.
+
+But! If we write a regular 'if' check (not static), the parser will immediately expand it during compilation. For this reason, we can simply write it without worrying about staticity.
+
+```luau
+function sum(left: integer, right: integer): static integer {
+    if left == 2 and right == 2 {
+        return 5
+    }
+
+    return left + right
+}
+```
+
+foo := sum(2, 2) -- 5
+
 ```lua
 characters: static character[] = "Hello, world"
 each char, characters {
