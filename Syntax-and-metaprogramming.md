@@ -156,7 +156,7 @@ function main(): integer {
 		name: character*,
 		years: integer,
 		created: integer
-        } with {
+    } with {
 		function constructor(name: character*, years: integer): void {
 			self.name = name
 			self.years = years
