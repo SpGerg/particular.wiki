@@ -42,6 +42,18 @@ putchar('l')
 ...
 ```
 
+```luau
+characters: static character[] = "Hello, world"
+each char, characters {
+    static if char != 'l' {
+        continue
+    }
+
+    putchar(char)
+}
+```
+
+
 In the case of 'static if', it asks for a static value of the integer type in the expression; if the value is true, it will insert the body; if it is not equal to one, it will insert the body (if with it) of the 'else' block.
 
 ### Static function
@@ -68,18 +80,6 @@ function sum(left: integer, right: integer): static integer {
 ```luau
 foo := sum(2, 2) -- 5
 ```
-
-```luau
-characters: static character[] = "Hello, world"
-each char, characters {
-    static if char != 'l' {
-        continue
-    }
-
-    putchar(char)
-}
-```
-
 ### Built-in functions and types
 The parser adds a set of built in functions and types:
 * ptcl_statement_t - is a representation of statement ast
