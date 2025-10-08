@@ -342,7 +342,7 @@ list: list_integer = ...
 
 ### What with static compile-types?
 Perhaps the question arises: what happens to static compile types? In fact, compile types themselves can't be static, but we can implement them:
-```
+```luau
 -- Let's take the previous example
 type list_integer: list_integer_object { ... }
 
