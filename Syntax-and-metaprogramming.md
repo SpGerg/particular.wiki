@@ -130,7 +130,7 @@ syntax object_name [name: static word] {
 	!<__object_ !name>
 }
 
-syntax object [name: static word] [variables: ...] with [body: static (): void] {
+syntax object [name: static word] [{]  [variables: ...] [}] with [body: static (): void] {
 	~typedata_name: static word = #object_name(name)
 	typedata !~typedata_name(ptcl_insert(variables))
 	type !name: !~typedata_name {
@@ -152,11 +152,11 @@ syntax delete [name: any] {
 }
 
 function main(): integer {
-	#object dog
+	#object dog {
 		name: character*,
 		years: integer,
 		created: integer
-	with {
+        } with {
 		function constructor(name: character*, years: integer): void {
 			self.name = name
 			self.years = years
