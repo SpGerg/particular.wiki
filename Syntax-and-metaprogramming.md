@@ -296,7 +296,7 @@ function main(): void {
 ```
 
 While this can be solved with anonymous variables, it's not a pretty solution. However, we can do this:
-```
+```luau
 type foo: character* isolated {
     function complex(): void { -- 'isolated' cannot be applied to functions of types
         variable := "Hello, world!"
