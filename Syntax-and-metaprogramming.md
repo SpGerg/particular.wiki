@@ -33,6 +33,15 @@ putchar('l')
 ...
 ```
 
+After inserting
+```lua
+characters: static character[] = "Hello, world"
+putchar('l')
+putchar('l')
+putchar('l')
+...
+```
+
 In the case of 'static if', it asks for a static value of the integer type in the expression; if the value is true, it will insert the body; if it is not equal to one, it will insert the body (if with it) of the 'else' block.
 
 ### Static function
@@ -56,9 +65,11 @@ function sum(left: integer, right: integer): static integer {
 }
 ```
 
+```luau
 foo := sum(2, 2) -- 5
+```
 
-```lua
+```luau
 characters: static character[] = "Hello, world"
 each char, characters {
     static if char != 'l' {
@@ -67,14 +78,6 @@ each char, characters {
 
     putchar(char)
 }
-```
-After inserting
-```lua
-characters: static character[] = "Hello, world"
-putchar('l')
-putchar('l')
-putchar('l')
-...
 ```
 
 ### Built-in functions and types
