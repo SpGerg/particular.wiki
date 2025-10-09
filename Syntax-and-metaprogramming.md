@@ -398,4 +398,8 @@ type list_integer: static up list_integer_object {
     
     ...
 }
+
+foo: static #list(>integer) = #list(>integer)(1, 2, 3)
+foo.at(1) -- Ok
+bar: #list(>integer) = foo -- Autocast
 ```
