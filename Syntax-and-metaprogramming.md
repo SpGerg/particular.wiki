@@ -12,7 +12,7 @@ variable = variable + 1 -- Value will be 1
 ```
 
 In the case of static typedata, all of its members will also be static.
-If the function has a static return type, it works like constexpr in C++ - it parses the function and returns the result of its call.
+If the function has a static return type or static modificator, it works like constexpr in C++ - it interprets the function and returns the result of its call.
 Particular does not have arrays, but they exist in static form, they can also be converted to non-static pointers.
 
 To work with it, there is the each construct, as well as 'static if'.
@@ -61,23 +61,16 @@ In the case of 'static if', it asks for a static value of the integer type in th
 function sum(left: integer, right: integer): static integer {
     return left + right
 }
-```
 
-When the compiler sees that the return type is static, it will perform a new parsing iteration with each function call.
+-- or
 
-But! If we write a regular 'if' check (not static), the parser will immediately expand it during compilation. For this reason, we can simply write it without worrying about staticity.
-
-```luau
-function sum(left: integer, right: integer): static integer {
-    if left == 2 and right == 2 {
-        return 5
-    }
-
+static function sum(left: integer, right: integer): integer {
     return left + right
 }
-
-foo := sum(2, 2) -- 5
 ```
+
+The difference between the approaches is that in the first case the function must return a static type, while in the second it does not.
+When the compiler sees that the return type is static or with static modificator, it will perform a interpretation with each function call.
 ### Built-in functions and types
 The parser adds a set of built in functions and types:
 * ptcl_statement_t - is a representation of statement ast
