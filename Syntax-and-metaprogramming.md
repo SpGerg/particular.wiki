@@ -58,7 +58,7 @@ In the case of 'static if', it asks for a static value of the integer type in th
 
 ### Static function
 ```luau
-function sum(left: static  integer, right: static integer): static integer {
+function sum(left: static integer, right: static integer): static integer {
     return left + right
 }
 
