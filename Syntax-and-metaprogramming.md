@@ -84,6 +84,7 @@ The parser adds a set of built in functions and types:
 * ptcl_insert(static ptcl_statement_t[]) - inserts a set of statements
 * ptcl_insert(static concrete(...)) - inserts a body of function
 * ptcl_insert(static ptcl_token_t*) - inserts a set of tokens
+* ptcl_is_statement() - whether the call in the current context is in a statement or in an expression
 * word(static type) - converts the type to word. character* => 'pointer_character'
 
 
@@ -366,6 +367,15 @@ list: list_integer = ...
 -- variable: #list(123)
 -- list([T: static type]) - Does not match
 -- list([T: any]) - Found
+
+-- But even better:
+syntax list([something: static any]) {
+    static if something is not static type {
+        error("Except type")
+    }
+
+    ~T: static type = something :: static type
+}
 ```
 
 ### What with static compile-types?
