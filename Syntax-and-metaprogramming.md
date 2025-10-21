@@ -370,7 +370,7 @@ list: list_integer = ...
 
 -- But even better:
 syntax list([something: static any]) {
-    static if something is not static type {
+    static if something is not >static type {
         error("Except type")
     }
 
