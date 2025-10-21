@@ -71,7 +71,7 @@ static function sum(left: integer, right: integer): integer {
 
 The difference between the approaches is that in the first case the function must return a static type, while in the second it does not.
 When the compiler sees that the return type is static or with static modificator, it will perform a interpretation with each function call.
-**Static functions are strongly recommended to be used in calculations rather than macros, because functions are calculated by the interpreter, and macros are calculated by straight-line parsing, which is slower, especially with recursion.**
+**Static functions are strongly recommended to be used in compile-time calculations rather than macros, because functions are evaluated by the interpreter, and macros are evaluated by straight-line parsing, which is slower, especially with recursion.**
 ### Built-in functions and types
 The parser adds a set of built in functions and types:
 * ptcl_statement_t - is a representation of statement ast
