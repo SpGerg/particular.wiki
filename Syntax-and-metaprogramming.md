@@ -369,12 +369,14 @@ list: list_integer = ...
 -- list([T: any]) - Found
 
 -- But even better:
-syntax list([something: static any]) {
-    static if something is not >static type {
-        error("Except type")
-    }
-
-    ~T: static type = something :: static type
+-- syntax list([something: static any]) {
+--     static if something is not >static type {
+--         error("Except type")
+--     }
+-- 
+--     ~T: static type = something :: static type
+--     ...
+-- }
 }
 ```
 
