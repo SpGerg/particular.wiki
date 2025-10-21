@@ -64,7 +64,7 @@ function sum(left: static integer, right: static integer): static integer {
 
 -- or
 
-static function sum(left: integer, right: integer): integer {
+static function sum(left: integer, right: integer): integer { -- modifier on a function means that the function MAY return its return type as static
     return left + right
 }
 ```
