@@ -74,7 +74,7 @@ When the compiler sees that the return type is static or with static modificator
 **Static functions are strongly recommended to be used in compile-time calculations rather than macros, because functions are evaluated by the interpreter, and macros are evaluated by straight-line parsing, which is slower, especially with recursion. 
 Specifically, static functions, not functions with static results, are used because they are parsed at the speed of macros. This allows us to insert compile-time code (like in macroses) into functions with static results, but with function calls.** 
 Static functions can also have non-static actions. In this case, they will be ignored only if these operations are not related to static operations.
-
+Also, in static functions (but not in those that return a static result), non-static arguments are not allowed.
 ```luau
 counter: static integer = 0
 static function update(): void {
@@ -92,9 +92,6 @@ static function update(): void {
 
 update() -- counter == 0
 ```
-
-
-Also, in static functions (but not in those that return a static result), non-static arguments are not allowed.
 ### Built-in functions and types
 The parser adds a set of built in functions and types:
 * ptcl_statement_t - is a representation of statement ast
