@@ -2,7 +2,7 @@
 In general, the syntax of the language is similar to TypeScript, but with strict static typing and direct memory management.
 
 ### Variables
-Unlike the C programming language, variables in Particular can be declared only once. There are two declaration options:
+Unlike the C programming language, variables in Particular can be declared only once (but mutable). There are two declaration options:
 ```lua
 variable: integer = 2
 ```
