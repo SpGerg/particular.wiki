@@ -88,6 +88,7 @@ The parser adds a set of built in functions and types:
 * ptcl_insert(static concrete(...)) - inserts a body of function
 * ptcl_insert(static ptcl_token_t*) - inserts a set of tokens
 * ptcl_is_statement() - whether the call in the current context is in a statement or in an expression
+* ptcl_error(static character*) - throw user error with custom message
 * word(static type) - converts the type to word. character* => 'pointer_character'
 
 
@@ -374,7 +375,7 @@ list: list_integer = ...
 -- But even better:
 -- syntax list([something: static any]) {
 --     static if something is not >static type {
---         error("Except type")
+--         ptcl_error("Except type")
 --     }
 -- 
 --     ~T: static type = something :: static type
@@ -393,12 +394,12 @@ type list_integer: list_integer_object { ... }
 -- In the case of casting from static to unstatic, the original version (non-static) will be selected.
 type list_integer: static up list_integer_object {
     static function add(entity: integer): void {
-        error("You cannot add a new entity to a static list") -- Each function call is a new parse and check
+        ptcl_error("You cannot add a new entity to a static list") -- Each function call is a new parse and check
     }
 
     static function at(index: integer): integer {
         static if (index > self.length - 1) {
-            error("Index out of bound range")
+            ptcl_error("Index out of bound range")
         }
 
         return self.entities[index]
