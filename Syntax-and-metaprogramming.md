@@ -88,7 +88,7 @@ The parser adds a set of built in functions and types:
 * ptcl_insert(static concrete(...)) - inserts a body of function
 * ptcl_insert(static ptcl_token_t*) - inserts a set of tokens
 * ptcl_is_statement() - whether the call in the current context is in a statement or in an expression
-* ptcl_error(static character*) - throw user error with custom message
+* ptcl_error(static character*) - throw user error with custom message. Lated in static functions.
 * word(static type) - converts the type to word. character* => 'pointer_character'
 
 
