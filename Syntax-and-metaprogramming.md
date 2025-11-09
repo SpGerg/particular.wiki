@@ -412,3 +412,13 @@ foo: static #list(>integer) = #list(>integer)(1, 2, 3)
 foo.at(1) -- Ok
 bar: #list(>integer) = foo -- Autocast
 ```
+
+But! If we pass a value to a function that casts to a non-static type, the passed variable becomes non-static.
+
+```luau
+function do(value: #list(>integer)): void {
+    value.add(...)
+}
+
+do(foo) -- Now foo non-static
+```
