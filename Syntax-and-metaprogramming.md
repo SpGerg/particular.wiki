@@ -73,7 +73,7 @@ The difference between the approaches is that in the first case the function mus
 When the compiler sees static modificator on function, it will perform a interpretation with each function call.
 **Static functions are strongly recommended to be used in compile-time calculations rather than macros, because functions are evaluated by the interpreter, and macros are evaluated by straight-line parsing, which is slower, especially with recursion. 
 Also, in static functions (but not in those that return a static result) arguments with 'static word' and 'static body function' types are not allowed.
-In functions with static result we can insert code (like in macroses, like inline), but with function calls. That's reason why functions with static return type don't exist in translated code**
+In functions with static result we can insert code (like in macroses, like inline), but with function calls. That's reason why functions with static return type don't exist in translated code. They also more slower than just static functions because parsing with macroses speed.**
 
 ```luau
 function object_name(right: static word): static word {
