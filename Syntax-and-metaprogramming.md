@@ -67,6 +67,11 @@ function sum(left: static integer, right: static integer): static integer {
 static function sum(left: integer, right: integer): integer { -- modifier on a function means that the function MAY return its return type as static
     return left + right
 }
+
+foo := sum(2, 3) -- 5
+
+variable := 4
+bar := sum(foo, 6) -- It will compile, but the value won't be calculated immediately (if we ignore optimizations, of course)
 ```
 
 The difference between the approaches is that in the first case the function must return a static type, while in the second it does not.
