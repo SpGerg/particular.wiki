@@ -109,6 +109,8 @@ print(1)
 print(1.2f)
 print("Hello, world")
 ```
+
+**Static function with static return type not allowed.**
 ### Built-in functions and types
 The parser adds a set of built in functions and types:
 * ptcl_statement_t - is a representation of statement ast
