@@ -388,6 +388,7 @@ list: list_integer = ...
 In fact, compile types themselves can't be static, but we can implement them:
 ```luau
 -- Let's take the previous example
+typedata list_integer_object(static_array: static integer[], entities: integer*, capacity: size_t, ...)
 type list_integer: list_integer_object { ... }
 
 -- Compilation types can have the same name as the original
@@ -402,9 +403,15 @@ type list_integer: static up list_integer_object {
             ptcl_error("Index out of bound range")
         }
 
-        return self.entities[index]
+        return self.static_array[index]
     }
     
+    list_integer() {
+        self.entities = malloc(self.capacity * sizeof(integer))
+        self.entities[0] = self.static_array[0]
+        ...
+    }
+
     ...
 }
 
