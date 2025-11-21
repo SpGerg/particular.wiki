@@ -395,8 +395,14 @@ type list_integer: list_integer_object { ... }
 -- Compilation types can have the same name as the original
 -- In the case of casting from static to unstatic, the original version (non-static) will be selected.
 type list_integer: static up list_integer_object {
+    list_integer() {
+        self.entities = malloc(self.capacity * sizeof(integer))
+        self.entities[0] = self.static_array[0]
+        ...
+    }
+
     static function add(entity: integer): void {
-        ptcl_error("You cannot add a new entity to a static list") -- Each function call is a new parse and check
+        entity.static_array.add(entity)
     }
 
     static function at(index: integer): integer {
@@ -405,12 +411,6 @@ type list_integer: static up list_integer_object {
         }
 
         return self.static_array[index]
-    }
-    
-    list_integer() {
-        self.entities = malloc(self.capacity * sizeof(integer))
-        self.entities[0] = self.static_array[0]
-        ...
     }
 
     ...
