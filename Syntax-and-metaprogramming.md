@@ -421,7 +421,7 @@ foo.at(1) -- Ok
 bar: #list(>integer) = foo -- Autocast
 ```
 
-But! If we pass a value to a function that casts to a non-static type (who somehow affect on argument data), the passed variable becomes non-static.
+But! If we pass a value to a function that is cast to a non-static type (which somehow affects the argument data) or to a non-static if statement with the same effects, the passed variable becomes non-static.
 
 ```luau
 function do(value: #list(>integer)): void {
@@ -429,4 +429,10 @@ function do(value: #list(>integer)): void {
 }
 
 do(foo) -- Now foo non-static
+
+...
+
+if bar > 1 {
+    foo.add(...) -- Now foo non-static
+}
 ```
