@@ -385,7 +385,8 @@ list: list_integer = ...
 ```
 
 ### What with static compile-types?
-In fact, compile types themselves can't be static, but we can implement them:
+In fact, compile types themselves can't be static, but we can implement them.
+Static types can also have a constructor for converting to a non-static type. This code will be inserted before the converter (the function that accepts the non-static type).
 ```luau
 -- Let's take the previous example
 typedata list_integer_object(static_array: static integer[], entities: integer*, capacity: size_t, ...)
