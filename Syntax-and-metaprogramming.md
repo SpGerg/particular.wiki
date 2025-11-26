@@ -478,3 +478,17 @@ if bar > 1 {
     foo.add(...) -- Now foo non-static
 }
 ```
+
+We can also mark a static type as 'auto' (if there is a non-static option), which means that if the variable type is specified as such, the compiler will make it static:
+```luau
+-- Previous example
+type list_integer: up list_integer_object { ... }
+type list_integer: auto up static list_integer_object { ... }
+
+foo: list_integer = ... -- foo: static list_integer 
+
+-- But
+typedata bar(entities: list_integer) -- entities: list_integer 
+```
+
+This allows us to take full advantage of static optimizations without always specifying 'static'
