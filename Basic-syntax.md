@@ -51,7 +51,7 @@ type string: character* {
 }
 
 syntax s[content: character[]] {
-    content :: string -- cast
+    (string) content -- cast
 }
 
 value: string = #s"Hello, world!"
@@ -131,6 +131,17 @@ void other() {
 }
 ```
 
+Global functions in types:
+```
+type string: character* {
+    global function create(value: character*): string {
+        return (string) value
+    }
+}
+
+value := string.create("Hello, world")
+```
+
 ### None and null
 Null in the language is equivalent to the 'NULL' macro from stdlib.h. And 'none' represents the default value. In the case of typedata, these are the default member values:
 ```luau
@@ -172,7 +183,7 @@ Special attributes:
 Due to strong typing, quickly casting the same pointers to pointers of different types requires casting, and due to their syntax, the code can become longer. The 'auto' keyword provides a solution. It allows you to specify a cast to the expected type.
 ```luau
 instance: foo* = malloc(sizeof(foo)) -- Error: Cannot directly cast pointer to foo*
-instance: foo* = malloc(sizeof(foo)) :: foo* -- Ok
+instance: foo* = (foo*) malloc(sizeof(foo)) -- Ok
 instance: foo* = auto malloc(sizeof(foo)) -- Ok too
 ```
 
