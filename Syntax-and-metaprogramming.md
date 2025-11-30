@@ -251,7 +251,7 @@ But the question arises: why is this necessary? This feature allows one to const
 ```luau
 syntax exceptional [body: static (): void] {
 	~new_body: static (): void = {
-		syntax deref([T: static type]) [value: pointer] end {
+		syntax deref([T: static type]) [value: pointer] {
 			@{
 				if value == null {
 					return none
