@@ -343,6 +343,7 @@ syntax [this] {
 instance := __generated_by_macros(...) -- Unknown typedata
 ```
 ### Isolated body
+```luau
 syntax bar {
     type foo: character* {
         function complex(): void {
@@ -351,6 +352,7 @@ syntax bar {
         }
     }
 }
+```
 
 There's a subtle error in the example above. When inserting a list type, its functions will create closures (since we're using it in a function, meaning the define will be inside it). But inside our function, there may be variables with the same names as in the outer scope, and there will be a double declaration error.
 
