@@ -41,6 +41,11 @@ typedata bar(name: character*, anonymous_unions_not_allowed: union(...))
 
 When adding typedata, the translator creates an alias for them: typedef struct [name] {...} [name];
 
+Same work with unions, but with different keyword:
+```luau
+union bar(...)
+```
+
 ### Types
 Types in the language are nothing more than compilation constraints, they wrap around data or the same types:
 ```luau
