@@ -331,7 +331,7 @@ syntax gc [body: static (): void]
 }
 
 #gc {
-v := malloc(128)
+    v := malloc(128)
 }
 ```
 ### Unsyntax
