@@ -324,8 +324,14 @@ syntax gc [body: static (): void]
         —- free_allocated()
         undefine malloc
         prototype function malloc(size: integer): pointer
-        —— allocate memory with references 
+        —— allocate memory with references
     }
+
+   ptcl_insert(ptcl_get_statements(~new_body))
+}
+
+#gc {
+v := malloc(128)
 }
 ```
 ### Unsyntax
