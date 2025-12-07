@@ -311,6 +311,23 @@ undefine foo
 
 foo() -- Unknown function
 ```
+
+Or: 
+```luau
+syntax gc [body: static (): void] 
+{
+    ~new_body: static (): void =    
+    {
+        undefine malloc
+        function malloc(size: integer): static pointer { ... }
+        ptcl_insert(ptcl_get_statements(body))
+        —- free_allocated()
+        undefine malloc
+        prototype function malloc(size: integer): pointer
+        —— allocate memory with references 
+    }
+}
+```
 ### Unsyntax
 The 'syntax' construct allows us to insert a block of code where there will be no checks for the use of macros. In this case, parsing the code inside will be much faster and safer.
 
