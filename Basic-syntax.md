@@ -183,6 +183,7 @@ Special attributes:
         // 'foo' will be inserted into the used code as is
         typedef void (*bar)(void)
     ```
+* **guaranteed_inline** - ensures aggressive function insertion
 
 ### Auto
 Due to strong typing, quickly casting the same pointers to pointers of different types requires casting, and due to their syntax, the code can become longer. The 'auto' keyword provides a solution. It allows you to specify a cast to the expected type.
