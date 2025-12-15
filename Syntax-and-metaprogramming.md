@@ -319,7 +319,7 @@ syntax gc [body: static (): void]
     ~new_body: static (): void =    
     {
         undefine malloc
-        @[guaranteed_inlinable_function]
+        @[guaranteed_inlinable]
         function malloc(size: integer): pointer { ... }
         ptcl_insert(ptcl_get_statements(body))
         —- free_allocated()
