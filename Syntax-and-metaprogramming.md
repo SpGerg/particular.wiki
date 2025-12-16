@@ -16,7 +16,7 @@ If the function has a static return type or static modificator, it works like co
 Particular does not have arrays, but they exist in static form, they can also be converted to non-static pointers.
 
 But be careful!
-```
+```luau
 variable: static integer = 0
 if ... {
     variable = variable + 1 
