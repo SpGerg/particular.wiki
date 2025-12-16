@@ -463,10 +463,11 @@ type list_integer: list_integer_object { ... }
 -- Compilation types can have the same name as the original
 -- In the case of casting from static to unstatic, the original version (non-static) will be selected.
 type list_integer: static up list_integer_object {
-    list_integer() {
+    list_integer(): list_integer_object {
         self.entities = malloc(self.capacity * sizeof(integer))
         self.entities[0] = self.static_array[0]
         ...
+        return self
     }
 
     static function add(entity: integer): void {
@@ -501,7 +502,7 @@ do(foo) -- Now foo non-static
 ...
 
 if bar > 1 {
-    foo.add(...) -- Now foo non-static
+    foo.add(...) -- Now foo non-static (this call is unstatic too)
 }
 ```
 
@@ -517,4 +518,48 @@ foo: list_integer = ... -- foo: static list_integer
 typedata bar(entities: list_integer) -- entities: list_integer 
 ```
 
-This allows us to take full advantage of static optimizations without always specifying 'static'
+This allows us to take full advantage of static optimizations without always specifying 'static'.
+
+If we want the same logic as simple static types, then:
+type counter: static integer {
+    counter(): static integer
+    {
+        return self -- E
+    }
+
+    function add(): static void
+    {
+        self++
+    }
+
+    function count(): static integer
+    {
+        return self
+    }
+}
+
+instance := (counter) 0
+instance.add()
+
+if ... {
+    instance.add()
+} else {
+    instance.add()
+}
+
+counted := instance.count() -- 3
+
+## Why do static types work differently than primitive types?
+Let's imagine a scenario where primitives act like complex types: 
+```luau
+variable: static integer = 0
+variable = 1
+if ... {
+    variable = 2
+} else {
+    variable = 3
+}
+
+-- Now "variable" is non-static and still equals one.
+```
+This simply doesn't make sense. It's nothing more than simple optimizations.
