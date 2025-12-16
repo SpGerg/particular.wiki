@@ -560,6 +560,19 @@ if ... {
     variable = 3
 }
 
--- Now "variable" is non-static and still equals one.
+-- Now "variable" is non-static and still equals one. This is useless.
 ```
 This simply doesn't make sense. It's nothing more than simple optimizations.
+
+How it works now:
+```luau
+variable: static integer = 0
+variable = 1
+if ... {
+    variable = 2
+} else {
+    variable = 3
+}
+
+-- Now "variable" is static and still third. This is more than simple optimizations.
+```
