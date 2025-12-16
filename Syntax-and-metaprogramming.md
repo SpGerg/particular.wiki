@@ -15,6 +15,20 @@ In the case of static typedata, all of its members will also be static.
 If the function has a static return type or static modificator, it works like constexpr in C++ - it interprets the function and returns the result of its call.
 Particular does not have arrays, but they exist in static form, they can also be converted to non-static pointers.
 
+But be careful!
+```
+variable: static integer = 0
+if ... {
+    variable = variable + 1 
+} else {
+    variable = variable + 1
+}
+
+-- variable equals 2.
+```
+
+"Static" indicates that the code is completely static as it is parsed.
+
 To work with it, there is the each construct, as well as 'static if'.
 
 The each construct allows you to make a foreach loop over a static array, in which case the body of each will be inserted into an equal number of elements in the array, where the value will be replaced by an element of the appropriate index.
@@ -529,7 +543,7 @@ type counter: static integer {
 
     function add(): static void
     {
-        self++
+        self = self + 1
     }
 
     function count(): static integer
