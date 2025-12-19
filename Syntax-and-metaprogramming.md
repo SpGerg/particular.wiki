@@ -594,3 +594,9 @@ if ... {
 ```
 
 If static simply meant "compile-time evaluation, as is the case everywhere," then these would simply be auto-evaluated assignments, which many optimizers already do, which would be meaningless. In particular, static variables allow deeper insight into the context itself and don't interact with the runtime code.
+
+If we still need a constexpr analogue, then simply use "const static" (costat)
+```
+value: costat integer = get_version()
+value = 123 -- Error 
+```
