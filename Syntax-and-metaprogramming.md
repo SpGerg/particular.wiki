@@ -590,7 +590,7 @@ if ... {
     variable = 3
 }
 
--- Now "variable" is static and still third. This is more than simple optimizations.
+-- Now "variable" is static and is third. This is more than simple optimizations.
 ```
 
 If static simply meant "compile-time evaluation, as is the case everywhere," then these would simply be auto-evaluated assignments, which many optimizers already do, which would be meaningless. In particular, static variables allow deeper insight into the context itself and don't interact with the runtime code.
