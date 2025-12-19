@@ -144,7 +144,7 @@ void other() {
 ```
 
 Global functions in types:
-```
+```luau
 type string: character* {
     global function create(value: character*): string {
         return (string) value
