@@ -24,6 +24,12 @@ In the Particular programming language, it adds all the basic types from the C l
 * void - void.
 
 Creating a pointer type is the same as in C.
+const works the same way as in C.
+
+We can add the const modifier to a variable declaration, which will mean the same as const <type>
+```
+const value := ...
+```
 
 ### Functions
 Creating functions is the same as in TypeScript:
@@ -50,7 +56,8 @@ union bar(...)
 Types in the language are nothing more than compilation constraints, they wrap around data or the same types:
 ```luau
 type string: character* {
-    function length() {
+    -- Self as first argument is required
+    function length(self: const const) { -- constant argument and constant the value of pointer, we can skip the type name
         return strlen(self) -- self its character*
     }
 }
