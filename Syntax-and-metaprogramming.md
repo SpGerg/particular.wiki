@@ -535,6 +535,7 @@ typedata bar(entities: list_integer) -- entities: list_integer
 This allows us to take full advantage of static optimizations without always specifying 'static'.
 
 If we want the same logic as simple static types, then:
+```luau
 type counter: static integer {
     counter(): static integer
     {
@@ -562,6 +563,7 @@ if ... {
 }
 
 counted := instance.count() -- 3
+```
 
 ## Why do static types work differently than primitive types?
 Let's imagine a scenario where primitives act like complex types: 
