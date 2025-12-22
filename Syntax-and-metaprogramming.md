@@ -135,17 +135,17 @@ The parser adds a set of built in functions and types:
 * ptcl_statement_t - is a representation of statement ast
 * ptcl_expression_t - is a representation of expression ast
 * ptcl_token_t - is a representation of token
-* ptcl_get_statements(static character[]): static ptcl_statement_t[] - returns statements of the function with the given name.
-* ptcl_get_statements(static concrete(...)): static ptcl_statement_t[] - returns statements of the function.
-* ptcl_defined(static character[]): integer - returns if defined any instance with this name in scope
+* ptcl_get_statements(const static character[]): static ptcl_statement_t[] - returns statements of the function with the given name.
+* ptcl_get_statements(const static concrete(...)): static ptcl_statement_t[] - returns statements of the function.
+* ptcl_defined(const static character[]): integer - returns if defined any instance with this name in scope
 * literally(...): static ptcl_token_t[] - receives tokens as input and returns an array of the created token structures.
     **If you need to write the right bracket symbol, then '/)'_**
-* ptcl_insert(static ptcl_statement_t[]) - inserts a set of statements
-* ptcl_insert(static concrete(...)) - inserts a body of function
-* ptcl_insert(static ptcl_token_t*) - inserts a set of tokens
+* ptcl_insert(const static ptcl_statement_t[]) - inserts a set of statements
+* ptcl_insert(const static concrete(...)) - inserts a body of function
+* ptcl_insert(const static ptcl_token_t*) - inserts a set of tokens
 * ptcl_is_statement() - whether the call in the current context is in a statement or in an expression
-* ptcl_error(static character*) - throw user error with custom message. Lated in static functions.
-* word(static type) - converts the type to word. character* => 'pointer_character'
+* ptcl_error(const static character*) - throw user error with custom message. Lated in static functions.
+* word(const static type) - converts the type to word. character* => 'pointer_character'
 
 
 If you need to store the value of some internal types at runtime, you will have to create typedatas yourself.
