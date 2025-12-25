@@ -27,7 +27,7 @@ Creating a pointer type is the same as in C.
 const works the same way as in C.
 
 We can add the const modifier to a variable declaration, which will mean the same as const <type>
-```
+```luau
 const value := ...
 ```
 
