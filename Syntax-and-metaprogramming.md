@@ -169,6 +169,17 @@ syntax some_macros {
 }
 ```
 
+Also, **you can't take references from macro variables, but you can take references from anonymous variables just like you can from temporary variables: **
+```luau
+syntax ref [value: const any] {
+    @{
+        ~temp = value
+    }
+
+    &~temp
+}
+```
+
 The syntax pattern declaration terminator is the '{' character. Сharacter '}' is not allowed in the pattern. The macro body is also surrounded by '{' and '}' characters, so you need to be careful with things like this:
 
 ```
