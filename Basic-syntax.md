@@ -92,6 +92,8 @@ value: percent = 2
 float_value: float = value
 ```
 
+**Also, if an object of a type is marked with the const modifier, then we can call functions whose self is also marked with the same one.**
+
 ### 'global' modificator
 The programming language supports nested functions, typedata and types. In the code translated into C, their name will be changed and there will be an imitation of nesting:
 ```luau
