@@ -94,6 +94,8 @@ When the compiler sees static modificator on function, it will perform a interpr
 Also, in static functions (but not in those that return a static result) arguments with 'static word' and 'static body function' types are not allowed.
 In functions with static result we can insert code (like in macroses, like inline), but with function calls. That's reason why functions with static return type don't exist in translated code. They also more slower than just static functions because parsing with macroses speed.**
 
+I'll note that the compiler always attempts to interpret functions on every call. This means that even if all arguments are non-static, it will still attempt to compile them.
+
 ```luau
 function object_name(right: static word): static word {
     return !<__internal_ right>
