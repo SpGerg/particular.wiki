@@ -169,7 +169,7 @@ syntax some_macros {
 }
 ```
 
-Also, **you can't take references from macro variables, but you can take references from anonymous variables just like you can from temporary variables: **
+Also, **you can't take references from macro variables, but you can take references from anonymous variables just like you can from temporary variables:**
 ```luau
 syntax ref [value: const any] {
     @{
