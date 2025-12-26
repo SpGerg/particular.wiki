@@ -131,7 +131,7 @@ print(1.2f)
 print("Hello, world")
 ```
 
-**Static function with static return type not allowed.**
+**Static function with static return type it is simply inserting (without required static result) and without translating into C.**
 ### Built-in functions and types
 The parser adds a set of built in functions and types:
 * ptcl_statement_t - is a representation of statement ast
@@ -346,8 +346,7 @@ syntax gc [body: static (): void]
     ~new_body: static (): void =    
     {
         undefine malloc
-        @[guaranteed_inlinable]
-        function malloc(size: integer): pointer { ... }
+        static function malloc(size: integer): static pointer { ... }
         ptcl_insert(ptcl_get_statements(body))
         —- free_allocated()
         undefine malloc
