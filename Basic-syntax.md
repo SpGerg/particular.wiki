@@ -153,7 +153,7 @@ type string: character* {
     }
 }
 
-value := string.create("Hello, world")
+value := string::create("Hello, world")
 ```
 
 ### None and null
