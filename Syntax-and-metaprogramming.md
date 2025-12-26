@@ -131,7 +131,7 @@ print(1.2f)
 print("Hello, world")
 ```
 
-**Static function with static return type it is simply inserting (without required static result) and without translating into C.**
+**But, static function with static return type it is simply inserting, still with macros speed, without required static result and without translating into C.**
 ### Built-in functions and types
 The parser adds a set of built in functions and types:
 * ptcl_statement_t - is a representation of statement ast
