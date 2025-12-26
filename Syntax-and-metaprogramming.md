@@ -143,8 +143,7 @@ The parser adds a set of built in functions and types:
 * literally(...): static ptcl_token_t[] - receives tokens as input and returns an array of the created token structures.
     **If you need to write the right bracket symbol, then '/)'_**
 * ptcl_insert(const static ptcl_statement_t[]) - inserts a set of statements
-* ptcl_insert(const static (): concrete) - inserts a body of function without arguments
-* ptcl_insert(const static (...): concrete, const static word[]) - inserts a body of function with arguments with theirs new names
+* ptcl_insert(const static (...): concrete) - inserts a body of function
 * ptcl_insert(const static ptcl_token_t*) - inserts a set of tokens
 * ptcl_is_statement() - whether the call in the current context is in a statement or in an expression
 * ptcl_error(const static character*) - throw user error with custom message. Lated in static functions.
@@ -316,6 +315,47 @@ function main(): integer {
 	return 0
 }
 ```
+
+But static bodies have a special feature: they MUST have variable names in the signature, and the names themselves are part of it, meaning they are mandatory and unchangeable.
+```luau
+static (foo: integer): integer -> static (bar: integer): integer -- not allowed, different names.
+```
+
+Example:
+```luau
+static function filter(lambda: static (element: integer): integer): static integer {
+    function ~unique(element: integer): integer {
+        ptcl_insert(ptcl_get_statements(lambda))
+    }
+
+    -- loop { if (~unique(entities[i])) { return ... } }
+    return -1
+}
+
+filter((element: integer) { if element == 3 { return 1 } })
+```
+
+We immediately see the problem: element is a required name, but we can:
+```luau
+static function filter(lambda: static (~element: integer): integer): static integer {
+    function ~unique(~element: integer): integer {
+        ptcl_insert(ptcl_get_statements(lambda))
+    }
+
+    -- loop { if (~unique(entities[i])) { return ... } }
+    return -1
+}
+
+filter((foo: integer) { if foo == 3 { return 1 } })
+```
+
+This way, we specify that the name is optional; the main thing is that it exists, and that's all. If we still need to cast the function type, then:
+```luau
+-- foo - static (foo: integer): void
+-- bar := (static (foo: integer, bar: integer): void) foo
+```
+
+In this case, the context of the foo variable is preserved and we can do such a cast, but we cannot step back.
 
 ### Word type
 In macros, you can specify the type 'word', then to pass the value you will simply need to write the word:
