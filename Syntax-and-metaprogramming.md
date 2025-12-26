@@ -143,7 +143,8 @@ The parser adds a set of built in functions and types:
 * literally(...): static ptcl_token_t[] - receives tokens as input and returns an array of the created token structures.
     **If you need to write the right bracket symbol, then '/)'_**
 * ptcl_insert(const static ptcl_statement_t[]) - inserts a set of statements
-* ptcl_insert(const static concrete(...)) - inserts a body of function
+* ptcl_insert(const static (): concrete) - inserts a body of function without arguments
+* ptcl_insert(const static (...): concrete, const static word[]) - inserts a body of function with arguments with theirs new names
 * ptcl_insert(const static ptcl_token_t*) - inserts a set of tokens
 * ptcl_is_statement() - whether the call in the current context is in a statement or in an expression
 * ptcl_error(const static character*) - throw user error with custom message. Lated in static functions.
