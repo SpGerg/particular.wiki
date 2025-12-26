@@ -502,7 +502,7 @@ type list_integer: static up list_integer_object {
     }
 
     static function at(index: integer): integer {
-        static if (index > self.length - 1) {
+        if (index > self.length - 1) {
             ptcl_error("Index out of bound range")
         }
 
