@@ -669,4 +669,4 @@ function foo(value: static integer): void {
 ```
 
 We can understand whether this is a prototype or not from the context.
-But I would like to point out that working with such variables is the same as with static ones, that is, we are in fact limited only to the built-in functions that accept them.
+But I would like to point out that working with such variables is the same as with static ones, that is, we are in fact limited only to the built-in functions that accept them. In functions with a static result, this problem does not exist, since we know the value and the function is inserted as is. In other situations, we have to work with the runtime, which does not correspond to the philosophy of the language.
