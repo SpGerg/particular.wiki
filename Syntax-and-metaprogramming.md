@@ -90,8 +90,7 @@ bar := sum(foo, 6) -- It will compile, but the value won't be calculated immedia
 
 The difference between the approaches is that in the first case the function must return a static type, while in the second it does not.
 When the compiler sees static modificator on function, it will perform a interpretation with each function call.
-**Static functions are strongly recommended to be used in compile-time calculations rather than macros, because functions are evaluated by the interpreter, and macros are evaluated by straight-line parsing, which is slower, especially with recursion. 
-Also, in static functions (but not in those that return a static result) arguments with 'static word' and 'static body function' types are not allowed.
+**Static functions are strongly recommended to be used in compile-time calculations rather than macros, because functions are evaluated by the interpreter, and macros are evaluated by straight-line parsing, which is slower, especially with recursion.
 In functions with static result we can insert code (like in macroses, like inline), but with function calls. That's reason why functions with static return type don't exist in translated code. They also more slower than just static functions because parsing with macroses speed.**
 
 I'll note that the compiler always attempts to interpret functions on every call. This means that even if all arguments are non-static, it will still attempt to compile them.
@@ -653,3 +652,21 @@ If we still need a constexpr analogue, then simply use "const static" (costat)
 value: costat integer = get_version()
 value = 123 -- Error 
 ```
+
+## Prototype static
+However, there are cases when a static data type does not have a static expression:
+```luau
+function foo(value: static integer): void {
+    ...
+}
+```
+
+When calling the foo function, we will be required to pass a static value, but we cannot use the variable itself statically, that is, this is prohibited:
+```luau
+function foo(value: static integer): void {
+    bar: static word = word(value) -- Error: except static, but received prototype static
+}
+```
+
+We can understand whether this is a prototype or not from the context.
+But I would like to point out that working with such variables is the same as with static ones, that is, we are in fact limited only to the built-in functions that accept them.
