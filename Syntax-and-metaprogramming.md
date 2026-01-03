@@ -536,11 +536,11 @@ type list_integer: static up list_integer_object {
         return self
     }
 
-    static function add(entity: integer): void {
+    static function add(const self, entity: integer): void {
         entity.static_array.add(entity)
     }
 
-    static function at(index: integer): integer {
+    static function at(const self, index: integer): integer {
         if (index > self.length - 1) {
             ptcl_error("Index out of bound range")
         }
@@ -594,12 +594,12 @@ type counter: static integer {
         return self -- E
     }
 
-    function add(): static void
+    function add(self): static void
     {
         self = self + 1
     }
 
-    function count(): static integer
+    function count(const self): static integer
     {
         return self
     }
