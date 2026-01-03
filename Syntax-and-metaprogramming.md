@@ -683,3 +683,25 @@ The `static` keyword in Particular has several distinct meanings that form the c
 | **Static Function (Modifier)** | `static function calc(x: integer): integer` | The function **can be evaluated** at compile-time if *all* arguments are static. Its body may appear in the final output. | Flexible compile-time/runtime computations. | **Conditional** evaluation. It's a function that *can* run at compile-time. |
 | **Function with Static Result** | `function id(x: integer): static integer` | The function is **always inlined** at the call site. No corresponding C function is generated; only its expanded code exists. | Hygienic, typed macros. Zero-cost abstractions. | **Guaranteed** inlining. It's a "smart macro" with type safety. |
 | **`prototype static` (Argument)** | `function foo(x: prototype static integer): void` | **Requires** a compile-time known value for `x`. The function body **is NOT specialized or inlined** based on this value. It compiles to a standard C function. | Enforcing compile-time constants at the interface level without causing code bloat. | A **semantic constraint**, not an optimization. Prevents hidden function duplication while ensuring static inputs. |
+
+## Providers
+The example with the list is quite large and inconvenient in practice, but there is a solution in the form of "providers". They can be used for any operator "name".
+A "name" is any place where you can write a "word", an "anonymous word", or a combination of "words". The name of the function, structure, or type is suitable for this. But, for example, the function argument is not suitable because it is part of the instruction. Suppliers provide us with the opportunity to add generation of something when contacting them with the appropriate parameters. On the first request, it will replace the supplier as the main text of the instruction, and on the next it will replace it with the last expression or type. It should also be noted that as long as the name is in scope, the same expression or type will be behind it. That is, for example, the function is global, then its provider will return the same function everywhere.
+
+```luau
+type list global provider(T: static type) { 
+    :  @{ 
+            const static ~name := !<__list_object_ word(T)> 
+            typedata !~name(...)
+        } !~name
+
+    { 
+        function get(const self, index: integer): !T { ... }
+        static global function create(): static !T { ... }
+        static global function create(capacity: integer): static !T { ... }
+    }
+}
+
+value := list(integer)::create(256)
+```
+
