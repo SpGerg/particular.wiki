@@ -57,7 +57,7 @@ Types in the language are nothing more than compilation constraints, they wrap a
 ```luau
 type string: character* {
     -- Self as first argument is required
-    function length(self: const const) { -- constant argument and constant the value of pointer, we can skip the type name
+    function length(const self) { -- constant argument, we can skip the type name with self
         return strlen(self) -- self its character*
     }
 }
