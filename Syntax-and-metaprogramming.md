@@ -690,7 +690,7 @@ The example with the list is quite large and inconvenient in practice, but there
 A "name" is any place where you can write a "word", an "anonymous word", or a combination of "words". The name of the function, structure, or type is suitable for this. But, for example, the function argument is not suitable because it is part of the instruction. Suppliers provide us with the opportunity to add generation of something when contacting them with the appropriate parameters. On the first request, it will replace the supplier as the main text of the instruction, and on the next it will replace it with the last expression or type. It should also be noted that as long as the name is in scope, the same expression or type will be behind it. That is, for example, the function is global, then its provider will return the same function everywhere.
 
 ```luau
-type list global provider(T: static type) { 
+global type list provider(T: static type) { 
     :  @{ 
             const static ~name := !<__list_object_ word(T)> 
             typedata !~name(...)
