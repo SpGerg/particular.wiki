@@ -714,5 +714,16 @@ global function print provider(T: static type) {
 }
 
 print(integer)(2)
+
+variable provider(target: static any) {
+    @{ 
+        const static ~name := !<variable_ word(type(target))> 
+        !~name := target
+    }
+
+    !~name
+}
+
+print(integer)(variable(23))
 ```
 
