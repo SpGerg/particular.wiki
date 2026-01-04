@@ -704,5 +704,15 @@ global type list provider(T: static type) {
 }
 
 value := list(integer)::create(256)
+
+global function print provider(T: static type) {
+    (value: !T): void {
+        if T is integer {
+            printf("%d", value)
+        }
+    }
+}
+
+print(integer)(2)
 ```
 
