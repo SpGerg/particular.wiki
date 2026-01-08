@@ -145,7 +145,8 @@ The parser adds a set of built in functions and types:
 * ptcl_insert(const static (...): concrete) - inserts a body of function
 * ptcl_insert(const static ptcl_token_t*) - inserts a set of tokens
 * ptcl_is_statement() - whether the call in the current context is in a statement or in an expression
-* ptcl_error(const static character*) - throw user error with custom message. Lated in static functions.
+* ptcl_error(const static character*) - throw user critical error with custom message. Lated in static functions.
+* ptcl_warning(const static character*) - throw user warning with custom message. Lated in static functions.
 * word(const static type) - converts the type to word. character* => 'pointer_character'
 
 
@@ -523,7 +524,7 @@ In fact, compile types themselves can't be static, but we can implement them.
 Static types can also have a constructor for converting to a non-static type. This code will be inserted before the converter (the function that accepts the non-static type).
 ```luau
 -- Let's take the previous example
-typedata list_integer_object(static_array: static integer[], entities: integer*, capacity: size_t, ...)
+typedata list_integer_object(static_array: static integer[] = [], entities: integer*, capacity: size_t, ...)
 type list_integer: list_integer_object { ... }
 
 -- Compilation types can have the same name as the original
@@ -727,3 +728,65 @@ variable provider(target: static any) {
 print(integer)(variable(23))
 ```
 
+## Static members in typedata
+Typedatas can have static members.
+It won't be present in the translated code. If the typedata itself consists only of static types, it won't be present. If a function consists of only one non-static type, and the others are static, the typedata will be inlined into that non-static type during translation. By this, we can have a very interesting feature:
+
+```luau
+-- It's not destroyed by default
+typedata string_data(static_content: static character* = "", content: character*, is_freeable: static integer = 1, is_destroyed: static integer = 0)
+
+auto type string: static string_data {
+    string(): string {
+        self.content = self.static_content
+        return self
+    }
+
+    static function length(const self): integer {
+        return self.static_content.length() -- All built-in function for primitive types soon
+    }
+
+    static function destroy(self): void {
+        ptcl_error("It's not freeable")
+    }
+}
+
+type string: string_data {
+    function length(const self): static integer {
+        static if self.is_destroyed = 1 {
+            ptcl_warning("It's freed")
+        }
+
+        return strlen(self.content)
+    }
+
+    function destroy(self): static void {
+        -- It must be static T, because the self is prototype static without it
+        static if not self.is_freeable {
+             ptcl_warning("It's not freeable")
+        }
+
+        self.is_destroyed = 1
+        free(self.content)
+    }
+}
+
+---
+
+foo := "Hello, world" :: string -- foo: static string
+
+function bar(value: string): void {
+    -- value.is_destroyed == 0 by default
+    value.destroy() -- Nothing
+}
+
+-- But
+
+static function bar(value: string): void {
+    -- value.is_destroyed == 0 by default
+    value.destroy() -- We will get warning on calling, but not on defining
+}
+
+bar(foo) -- foo is unstatic now
+foo.destroy() -- foo.is_destroyed == 0 by default. Nothing.
+```
