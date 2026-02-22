@@ -141,17 +141,17 @@ The parser adds a set of built in functions and types:
 * ptcl_defined(const static character[]): integer - returns if defined any instance with this name in scope
 * literally(...): static ptcl_token_t[] - receives tokens as input and returns an array of the created token structures.
     **If you need to write the right bracket symbol, then '/)'_**
-* ptcl_insert(const static ptcl_statement_t[]) - inserts a set of statements
-* ptcl_insert(const static (...): concrete) - inserts a body of function
-* ptcl_insert(const static ptcl_token_t*) - inserts a set of tokens
-* ptcl_is_statement() - whether the call in the current context is in a statement or in an expression
-* ptcl_error(const static character*) - throw user critical error with custom message. Lated in static functions.
-* ptcl_warning(const static character*) - throw user warning with custom message. Lated in static functions.
-* word(const static type) - converts the type to word. character* => 'pointer_character'
+* ptcl_insert(const static ptcl_statement_t[]): void - inserts a set of statements
+* ptcl_insert(const static (...): concrete): void - inserts a body of function
+* ptcl_insert(const static ptcl_token_t*): void - inserts a set of tokens
+* ptcl_is_statement(): void - whether the call in the current context is in a statement or in an expression
+* ptcl_error(const static character*): void - throw user critical error with custom message. Lated in static functions.
+* ptcl_warning(const static character*): void - throw user warning with custom message. Lated in static functions.
+* word(const static type): static word - converts the type to word. character* => 'pointer_character'
 
 Built-in functions for base types:
 * character*
-    * length() - string length
+    * length(): integer - string length
 
 If you need to store the value of some internal types at runtime, you will have to create typedatas yourself.
 
