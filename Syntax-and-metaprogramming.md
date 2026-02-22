@@ -149,6 +149,9 @@ The parser adds a set of built in functions and types:
 * ptcl_warning(const static character*) - throw user warning with custom message. Lated in static functions.
 * word(const static type) - converts the type to word. character* => 'pointer_character'
 
+Built-in functions for base types:
+* character*
+    * length() - string length
 
 If you need to store the value of some internal types at runtime, you will have to create typedatas yourself.
 
