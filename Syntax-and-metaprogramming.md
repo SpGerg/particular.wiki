@@ -231,7 +231,7 @@ syntax object [name: static word] [{]  [variables: ...] [}] with [body: static (
 
 syntax create [name: static word]([arguments: ...]) {
 	@{
-		~instance := #object_name(name)(!none) :: !name
+		~instance := (!name) #object_name(name)(!none)
 		~instance.constructor(ptcl_insert(arguments))
 	}
 
@@ -288,7 +288,7 @@ syntax exceptional [body: static (): void] {
 				}
 			}
 
-			*(value :: !T*)
+			*((!T*) value)
 		}
 
 		ptcl_insert(ptcl_get_statements(body))
@@ -314,7 +314,7 @@ function main(): integer {
 		return 0 -- Because 'none'
 	}
 
-	foo := *(bar :: some_type*)
+	foo := *((some_type*) bar)
 	return 0
 }
 ```
@@ -516,7 +516,7 @@ list: list_integer = ...
 --         ptcl_error("Except type")
 --     }
 -- 
---     ~T: static type = something :: static type
+--     ~T: static type = (static type) something
 --     ...
 -- }
 }
@@ -782,7 +782,7 @@ type string: string_data {
 
 ---
 
-foo := "Hello, world" :: string -- foo: static string
+foo := (string) "Hello, world"-- foo: static string
 
 function bar(value: string): void {
     -- value.is_destroyed == 0 by default
