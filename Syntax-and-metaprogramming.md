@@ -657,26 +657,6 @@ value: costat integer = get_version()
 value = 123 -- Error 
 ```
 
-## Prototype static
-However, there are cases when a static data type does not have a static expression:
-```luau
-function foo(value: static integer): void {
-    ...
-}
-```
-
-When calling the foo function, we will be required to pass a static value, but we cannot use the variable itself statically, that is, this is prohibited:
-```luau
-function foo(value: static integer): void {
-    bar: static word = word(value) -- Error: except static, but received prototype static
-}
-```
-
-We can understand whether this is a prototype or not from the context.
-But I would like to point out that working with such variables is the same as with static ones, that is, we are in fact limited only to the built-in functions that accept them. In functions with a static result, this problem does not exist, since we know the value and the function is inserted as is. In other situations, we have to work with the runtime, which does not correspond to the philosophy of the language. That is, the code of prototype static arguments will work at runtime, they are simply there to mark that a static value is needed when calling (for something)
-
-The reason why it's not good to make it create unique instances of functions with a value during translation is that it doesn't make sense. We already have functions with static results (function foo(): static T) that are already inserted into the code with all the optimizations, and optimizing one argument is pointless. Also, in the translated code, it will be strange that we have thousands of function options with some kind of value, but there is no function itself, because we would have to work with runtime (concatenation of words and using it with types, for example).
-
 ### `static` Contexts in Particular
 
 The `static` keyword in Particular has several distinct meanings that form the core of its compile-time programming model. Here is a complete breakdown:
@@ -687,7 +667,6 @@ The `static` keyword in Particular has several distinct meanings that form the c
 | **Static Function (Modifier)** | `static function calc(x: integer): integer` | The function **can be evaluated** at compile-time if *all* arguments are static. Its body may appear in the final output. | Flexible compile-time/runtime computations. | **Conditional** evaluation. It's a function that *can* run at compile-time. |
 | **Function with Static Result** | `function id(x: integer): static integer` | The function is **always inlined** at the call site. No corresponding C function is generated; only its expanded code exists. | Hygienic, typed macros. Zero-cost abstractions. | **Guaranteed** inlining. It's a "smart macro" with type safety. |
 | **Static Function with Static Result** | `static function id(x: integer): static integer` | The function is **always inlined** at the call site but without static return value requesting. No corresponding C function is generated; only its expanded code exists. | Hygienic, typed macros. Zero-cost abstractions. | **Guaranteed** inlining. It's a "smart macro" with type safety. |
-| **`prototype static` (Argument)** | `function foo(x: prototype static integer): void` | **Requires** a compile-time known value for `x`. The function body **is NOT specialized or inlined** based on this value. It compiles to a standard C function. | Enforcing compile-time constants at the interface level without causing code bloat. | A **semantic constraint**, not an optimization. Prevents hidden function duplication while ensuring static inputs. |
 
 ## Providers
 The example with the list is quite large and inconvenient in practice, but there is a solution in the form of "providers". They can be used for any operator "name".
