@@ -737,8 +737,14 @@ It won't be present in the translated code. If the typedata itself consists only
 typedata string_data(static_content: static character* = "", content: character*, is_freeable: static integer = 1, is_destroyed: static integer = 0)
 
 auto type string: static string_data {
-    string(): string {
-        self.content = self.static_content
+    string(allocator: (size: integer): character*): string {
+        if allocator != null {
+            self.content = allocator(self.static_content.length() * sizeof(character))
+        }
+        else {
+            self.content = self.static_content
+        }
+
         return self
     }
 
@@ -753,7 +759,7 @@ auto type string: static string_data {
 
 type string: string_data {
     function length(const self): static integer {
-        static if self.is_destroyed = 1 {
+        static if self.is_destroyed {
             ptcl_warning("It's freed")
         }
 
@@ -787,6 +793,6 @@ static function bar(value: string): void {
     value.destroy() -- We will get warning on calling, but not on defining
 }
 
-bar(foo) -- foo is unstatic now
+bar(foo(malloc)) -- foo is unstatic now
 foo.destroy() -- foo.is_destroyed == 0 by default. Nothing.
 ```
