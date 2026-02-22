@@ -149,7 +149,7 @@ The parser adds a set of built in functions and types:
 * ptcl_warning(const static character*): void - throw user warning with custom message. Lated in static functions.
 * word(const static type): static word - converts the type to word. character* => 'pointer_character'
 
-Built-in functions for base types:
+Built-in functions for base **static **types:
 * character*
     * length(): integer - string length
 
