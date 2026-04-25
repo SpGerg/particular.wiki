@@ -576,6 +576,15 @@ if bar > 1 {
 }
 ```
 
+Or:
+```luau
+foo := (static bar) 123
+
+if ... {
+    foo = (bar) 123
+}
+```
+
 We can also mark a static type as 'auto' (if there is a non-static option), which means that if the variable type is specified as such, the compiler will make it static:
 ```luau
 -- Previous example
