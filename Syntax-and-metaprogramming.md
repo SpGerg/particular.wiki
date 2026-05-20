@@ -787,3 +787,5 @@ static function bar(value: string): void {
 bar(foo(malloc)) -- foo is unstatic now
 foo.destroy() -- foo.is_destroyed == 0 by default. Nothing.
 ```
+
+Note: The parser handles static members the same way it handles regular assignment, that is, directly. If all structure members are static, the parser makes the variable static when assigning it (regardless of whether there's a static type modifier or auto-inference).
