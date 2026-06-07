@@ -248,17 +248,17 @@ function main(): integer {
 		years: integer,
 		created: integer
     } with {
-		function constructor(name: character*, years: integer): void {
+		function constructor(self, name: character*, years: integer): void {
 			self.name = name
 			self.years = years
 			self.created = 1
 		}
 
-		function destructor(): void {
+		function destructor(self): void {
 			self.created = 0
 		}
 
-		function speak(): void {
+		function speak(self): void {
 			printf(self.name)
 		}
 	}
