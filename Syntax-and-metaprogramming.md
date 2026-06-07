@@ -27,6 +27,16 @@ if ... {
 -- variable equals 2.
 ```
 
+However, if you simply write static without the type itself, the value itself will be the type (but it's not any).
+
+That is, code like this will return the type based on the given arguments:
+
+```lua
+function sum(left: static, right: static): static {
+    return left + right
+}
+```
+
 "Static" indicates that the code is completely static as it is parsed.
 
 To work with it, there is the each construct, as well as 'static if'.
