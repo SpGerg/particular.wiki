@@ -143,21 +143,21 @@ print("Hello, world")
 **But, static function with static return type it is simply inserting, still with macros speed, without required static result and without translating into C.**
 ### Built-in functions and types
 The parser adds a set of built in functions and types:
-* ptcl_statement_t - is a representation of statement ast
-* ptcl_expression_t - is a representation of expression ast
-* ptcl_token_t - is a representation of token
-* ptcl_get_statements(const static character[]): static ptcl_statement_t[] - returns statements of the function with the given name.
-* ptcl_get_statements(const static concrete(...)): static ptcl_statement_t[] - returns statements of the function.
-* ptcl_defined(const static character[]): integer - returns if defined any instance with this name in scope
-* literally(...): static ptcl_token_t[] - receives tokens as input and returns an array of the created token structures.
+* `language::statement` - is a representation of statement ast
+* `language::expression` - is a representation of expression ast
+* `language::token` - is a representation of token
+* `language::statements(const static character[]): static language::statement[]` - returns statements of the function with the given name.
+* `language::statements(const static concrete(...)): static language::statement[]` - returns statements of the function.
+* `language::defined(const static character[]): integer` - returns if defined any instance with this name in scope
+* `language::literally(...): static language::token` - receives tokens as input and returns an array of the created token structures.
     **If you need to write the right bracket symbol, then '/)'_**
-* ptcl_insert(const static ptcl_statement_t[]): void - inserts a set of statements
-* ptcl_insert(const static (...): concrete): void - inserts a body of function
-* ptcl_insert(const static ptcl_token_t*): void - inserts a set of tokens
-* ptcl_is_statement(): void - whether the call in the current context is in a statement or in an expression
-* ptcl_error(const static character*): void - throw user critical error with custom message. Lated in static functions.
-* ptcl_warning(const static character*): void - throw user warning with custom message. Lated in static functions.
-* word(const static type): static word - converts the type to word. character* => 'pointer_character'
+* `language::insert(const static language::statement[]): void` - inserts a set of statements
+* `language::insert(const static (...): concrete): void` - inserts a body of function
+* `language::insert(const static language::token[]): void` - inserts a set of tokens
+* `language::is_statement(): void - whether the call in the current context is in a statement or in an expression
+* `language::error(const static character*): void` - throw user critical error with custom message. Lated in static functions.
+* `language::warning(const static character*): void` - throw user warning with custom message. Lated in static functions.
+* `language::word(const static type): static word` - converts the type to word. character* => 'pointer_character'
 
 Built-in functions for base **static** types:
 * character*
@@ -215,15 +215,17 @@ syntax Some [{] cool! [}]{
 
 In this case, the closing curlies must be grammatically correct.
 
-Sometimes we need to get a set of tokens, we can use the construction:
-**Important! A termination token is required after such a variable in the syntax pattern!**
+Sometimes we need to get a set of tokens.
+The `static language::token[]` type allows you to get tokens as an array via `language::literally` ([language::literally(foo)], ...), but also tokens as is:
 ```luau
-syntax call([body: ...]) {
+syntax call([body: static language::token[]) {
     foo(ptcl_insert(body))
 }
 
 #call(1, 2, 3, 4, 5) -- foo(1, 2, 3, 4, 5)
 ```
+
+**If the macro's argument passed with type 'static language::token[]' without tokens after it, it will expect it as an array; if it does, it will try to get the tokens as is.**
 
 More complicated example:
 ```luau
@@ -233,16 +235,16 @@ syntax object_name [name: static word] {
 
 syntax object [name: static word] [{]  [variables: ...] [}] with [body: static (): void] {
 	~typedata_name: static word = #object_name(name)
-	typedata !~typedata_name(ptcl_insert(variables))
+	typedata !~typedata_name(language::insert(variables))
 	type !name: !~typedata_name {
-		ptcl_insert(ptcl_get_statements(body))
+		language::insert(language::statements(body))
 	}
 }
 
 syntax create [name: static word]([arguments: ...]) {
 	@{
 		~instance := (!name) #object_name(name)(!none)
-		~instance.constructor(ptcl_insert(arguments))
+		~instance.constructor(language::insert(arguments))
 	}
 
 	~instance
@@ -291,7 +293,7 @@ But the question arises: why is this necessary? This feature allows one to const
 ```luau
 syntax exceptional [body: static (): void] {
 	~new_body: static (): void = {
-		syntax deref([T: static type]) [value: pointer] {
+		syntax deref([T: static type]) [value: *] {
 			@{
 				if value == null {
 					return none
@@ -301,10 +303,10 @@ syntax exceptional [body: static (): void] {
 			*((!T*) value)
 		}
 
-		ptcl_insert(ptcl_get_statements(body))
+		language::insert(language::statements(body))
 	}
 
-	ptcl_insert(ptcl_get_statements(~new_body))
+	language::insert(language::statements(~new_body))
 }
 
 function main(): integer {
@@ -338,7 +340,7 @@ Example:
 ```luau
 static function filter(lambda: static (element: integer): integer): static integer {
     function ~unique(element: integer): integer {
-        ptcl_insert(ptcl_get_statements(lambda))
+        language::insert(language::statements(lambda))
     }
 
     -- loop { if (~unique(entities[i])) { return ... } }
@@ -352,7 +354,7 @@ We immediately see the problem: element is a required name, but we can:
 ```luau
 static function filter(lambda: static (~element: integer): integer): static integer {
     function ~unique(~element: integer): integer {
-        ptcl_insert(ptcl_get_statements(lambda))
+        language::insert(language::statements(lambda))
     }
 
     -- loop { if (~unique(entities[i])) { return ... } }
@@ -401,7 +403,7 @@ syntax gc [body: static (): void]
     {
         undefine malloc
         static function malloc(size: integer): static pointer { ... }
-        ptcl_insert(ptcl_get_statements(body))
+        language::insert(language::statements(body))
         —- free_allocated()
         undefine malloc
         prototype function malloc(size: integer): pointer
@@ -556,7 +558,7 @@ type list_integer: static up list_integer_object {
 
     static function at(const self, index: integer): integer {
         if (index > self.length - 1) {
-            ptcl_error("Index out of bound range")
+            language::error("Index out of bound range")
         }
 
         return self.static_array[index]
@@ -687,7 +689,7 @@ The `static` keyword in Particular has several distinct meanings that form the c
 | **Function with Static Result** | `function id(x: integer): static integer` | The function is **always inlined** at the call site. No corresponding C function is generated; only its expanded code exists. | Hygienic, typed macros. Zero-cost abstractions. | **Guaranteed** inlining. It's a "smart macro" with type safety. |
 | **Static Function with Static Result** | `static function id(x: integer): static integer` | The function is **always inlined** at the call site but without static return value requesting. No corresponding C function is generated; only its expanded code exists. | Hygienic, typed macros. Zero-cost abstractions. | **Guaranteed** inlining. It's a "smart macro" with type safety. |
 
-## Providers
+## Providers and Generators
 The example with the list is quite large and inconvenient in practice, but there is a solution in the form of "providers". They can be used for any operator "name".
 A "name" is any place where you can write a "word", an "anonymous word", or a combination of "words". The name of the function, structure, or type is suitable for this. But, for example, the function argument is not suitable because it is part of the instruction. Suppliers provide us with the opportunity to add generation of something when contacting them with the appropriate parameters. On the first request, it will replace the supplier as the main text of the instruction, and on the next it will replace it with the last expression or type. It should also be noted that as long as the name is in scope, the same expression or type will be behind it. That is, for example, the function is global, then its provider will return the same function everywhere.
 
@@ -729,6 +731,9 @@ variable provider(target: static any) {
 print(integer)(variable(23))
 ```
 
+But if you still need generation for each request, then you can use “generators”:
+global type list generator(T: static type) { ... }
+
 ## Static members in typedata
 Typedatas can have static members.
 It won't be present in the translated code. If the typedata itself consists only of static types, it won't be present. If a function consists of only one non-static type, and the others are static, the typedata will be inlined into that non-static type during translation. By this, we can have a very interesting feature:
@@ -754,14 +759,14 @@ auto type string: static string_data {
     }
 
     static function destroy(self): void {
-        ptcl_error("It's not freeable")
+        language::error("It's not freeable")
     }
 }
 
 type string: string_data {
     function length(const self): static integer {
         static if self.is_destroyed {
-            ptcl_warning("It's freed")
+            language::warning("It's freed")
         }
 
         return strlen(self.content)
@@ -770,7 +775,7 @@ type string: string_data {
     function destroy(self): static void {
         -- It must be static T, because the self is prototype static without it
         static if not self.is_freeable {
-             ptcl_warning("It's not freeable")
+             language::warning("It's not freeable")
         }
 
         self.is_destroyed = 1
