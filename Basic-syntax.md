@@ -14,14 +14,14 @@ In the second variant, the variable type is taken from the value.
 **A variable declaration requires a value**, this is created to avoid undefined behavior as in C.
 
 In the Particular programming language, it adds all the basic types from the C language, but some with different names:
-* * - void*,
-* (...): <return_type> - <return_type> (*?)(...)
-* character - char,
-* long - long,
-* double - double,
-* float - float,
-* integer - int,
-* void - void.
+* `*` - `void*`,
+* `(...): <return_type>` - `<return_type> (*?)(...)`
+* `character `- `char`,
+* `long` - `long`,
+* `double` - `double`,
+* `float `- `float`,
+* `integer `- `int`,
+* `void `- `void`.
 
 Creating a pointer type is the same as in C.
 const works the same way as in C.
