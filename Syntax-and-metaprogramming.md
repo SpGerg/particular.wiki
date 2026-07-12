@@ -291,7 +291,7 @@ type oop {
 		return !<__object_ !name>
 	}
 
-	function define(name: static word, variables: static (): void, body: static (): void): static void {
+	macro function define(name: static word, variables: static (): void, body: static (): void): static void {
 		typedata_name: static word = oop::object_name(name)
 		typedata !typedata_name(language::insert(variables))
 		type !name: !typedata_name {
