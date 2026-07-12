@@ -147,12 +147,12 @@ The parser adds a set of built in functions and types:
 * `language::expression` - is a representation of expression ast
 * `language::token` - is a representation of token
 * `language::statements(const static character[]): static language::statement[]` - returns statements of the function with the given name.
-* `language::statements(const static concrete(...)): static language::statement[]` - returns statements of the function.
+* `language::statements(const static (...): static): static language::statement[]` - returns statements of the function.
 * `language::defined(const static character[]): integer` - returns if defined any instance with this name in scope
 * `language::literally(...): static language::token` - receives tokens as input and returns an array of the created token structures.
     **If you need to write the right bracket symbol, then '/)'_**
 * `language::insert(const static language::statement[]): void` - inserts a set of statements
-* `language::insert(const static (...): concrete): void` - inserts a body of function
+* `language::insert(const static (...): static): void` - inserts a body of function
 * `language::insert(const static language::token[]): void` - inserts a set of tokens
 * `language::is_statement(): void - whether the call in the current context is in a statement or in an expression
 * `language::error(const static character*): void` - throw user critical error with custom message. Lated in static functions.
@@ -279,6 +279,66 @@ function main(): integer {
 	instance.speak()
 
 	#delete instance
+	return 0
+}
+```
+
+Personally, I find that macro example inelegant, so we can implement it more cleanly using function-like macros and types. The essence of function-like macros is that they operate like standard macros but resemble functions. The difference between them and static functions is that static functions have their own scope, whereas macros do not; for instance, a type declaration inside a static function remains local scope to that function, unlike in a standard macro (or a function-like macro).
+
+```luau
+type oop {
+	function object_name(name: static word): static word {
+		return !<__object_ !name>
+	}
+
+	function define(name: static word, variables: static (): void, body: static (): void): static void {
+		typedata_name: static word = oop::object_name(name)
+		typedata !typedata_name(language::insert(variables))
+		type !name: !typedata_name {
+			language::insert(language::statements(body))
+		}
+	}
+
+	function create(name: static word): static {
+		instance := (!name) oop::object_name(name)(!none)
+		instance.constructor(language::insert(arguments))
+		return instance
+	}
+
+	function delete(name: static): static void {
+		name.destructor()
+	}
+}
+
+function main(): integer {
+	oop::define(
+		dog,
+		{
+			name: character*,
+			years: integer,
+			created: integer
+		},
+		{
+			function constructor(self, name: character*, years: integer): void {
+				self.name = name
+				self.years = years
+				self.created = 1
+			}
+
+			function destructor(self): void {
+				self.created = 0
+			}
+
+			function speak(self): void {
+				printf(self.name)
+			}
+		}
+	)
+
+	instance := oop::create dog("Tom", 12)
+	instance.speak()
+
+	oop::delete(instance)
 	return 0
 }
 ```
