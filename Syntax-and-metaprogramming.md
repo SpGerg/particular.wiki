@@ -27,6 +27,8 @@ if ... {
 -- variable equals 2.
 ```
 
+In other words, the compiler goes through the entire code linearly (just as you read it—from top to bottom).
+
 However, if you simply write static without the type itself, the value itself will be the type (but it's not any).
 
 That is, code like this will return the type based on the given arguments:
