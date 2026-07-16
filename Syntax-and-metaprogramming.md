@@ -866,3 +866,36 @@ foo.destroy() -- foo.is_destroyed == 0 by default. Nothing.
 ```
 
 Note: The parser handles static members the same way it handles regular assignment, that is, directly. If all structure members are static, the parser makes the variable static when assigning it (regardless of whether there's a static type modifier or auto-inference).
+
+## Compile-time directive
+We currently know that `static if` can be used in statements and expressions (incidentally, if a standard `if` has a static condition, it is inserted into the code as-is, effectively behaving just like `static if`); however, we sometimes need to inject code into definitions, types, or names. This is where `static if` comes into play during compilation.
+
+Any definition—whether a type or a function—consists of a declaration and a definition body (you may have noticed that a provider essentially defers the definition body while retaining the declaration), but sometimes we need to create different definitions based on a condition:
+
+```luau
+typedata pair
+    static if sizeof(T) > 4 {
+        (extra: integer)
+    } else {
+        (extra: char)
+    }
+```
+
+In essence, such an `if` operates on tokens rather than on an expression or a body.
+
+This also works for names and types (name example):
+```luau
+function 
+  static if is_javascript
+  {
+    print
+  }
+  else
+  {
+    log
+  }
+  (content: character*): void
+{
+    ...
+}
+```
