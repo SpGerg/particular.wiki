@@ -663,7 +663,7 @@ We can also mark a static type as 'auto' (if there is a non-static option), whic
 ```luau
 -- Previous example
 type list_integer: up list_integer_object { ... }
-type list_integer: auto up static list_integer_object { ... }
+auto type list_integer: up static list_integer_object { ... }
 
 foo: list_integer = ... -- foo: static list_integer 
 
