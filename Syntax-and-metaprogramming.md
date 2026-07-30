@@ -100,10 +100,39 @@ variable := 4
 bar := sum(foo, 6) -- It will compile, but the value won't be calculated immediately (if we ignore optimizations, of course)
 ```
 
+(Even a single static argument converts the function into a type with a "static result.")
+
 The difference between the approaches is that in the first case the function must return a static type, while in the second it does not.
 When the compiler sees static modificator on function, it will perform a interpretation with each function call.
 **Static functions are strongly recommended to be used in compile-time calculations rather than macros, because functions are evaluated by the interpreter, and macros are evaluated by straight-line parsing, which is slower, especially with recursion.
 In functions with static result we can insert code (like in macroses, like inline), but with function calls. That's reason why functions with static return type don't exist in translated code. They also more slower than just static functions because parsing with macroses speed.**
+
+**An important characteristic!**
+
+The function interpreter cannot know for certain when to interpret and when not to. Consequently, it first attempts to interpret the function, and if that fails, it simply stops. This can lead to an unexpected effect:
+
+```luau
+counter: static integer = 0
+
+static function sum(left: integer, right: integer): integer {
+    counter = counter + 1
+    return left + right
+}
+
+-- Expected:
+sum(2, 3) -- counter = 1
+sum(foo, 3) -- counter = 1 (still)
+-- But counter = 2
+
+static function sum(left: integer, right: integer): integer {
+    if left.interpretation().is_static() && right.interpretation().is_static() 
+    {
+        counter = counter + 1
+    }
+
+    return left + right
+}
+```
 
 I'll note that the compiler always attempts to interpret functions on every call. This means that even if all arguments are non-static, it will still attempt to compile them.
 
