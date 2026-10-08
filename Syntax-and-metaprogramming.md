@@ -123,15 +123,6 @@ static function sum(left: integer, right: integer): integer {
 sum(2, 3) -- counter = 1
 sum(foo, 3) -- counter = 1 (still)
 -- But counter = 2
-
-static function sum(left: integer, right: integer): integer {
-    if left.interpretation().is_static() && right.interpretation().is_static() 
-    {
-        counter = counter + 1
-    }
-
-    return left + right
-}
 ```
 
 I'll note that the compiler always attempts to interpret functions on every call. This means that even if all arguments are non-static, it will still attempt to compile them.
